@@ -122,7 +122,9 @@ const dailyWisdom=[
 "كل إجابة صحيحة وراءها فهم وتدريب.",
 "مستقبلك يُبنى بما تفعله اليوم."
 ];
-const wisdomToday=dailyWisdom[Math.floor(Date.now()/86400000)%dailyWisdom.length];
+const wisdomStartAt=Date.parse("2026-12-14T00:00:00+02:00");
+const wisdomDay=Math.max(0,Math.floor((Date.now()-wisdomStartAt)/86400000));
+const wisdomToday=dailyWisdom[Math.min(wisdomDay,dailyWisdom.length-1)];
 
 export default function App() {
   const buildVersionRef=useRef("");
