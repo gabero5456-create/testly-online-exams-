@@ -105,3 +105,6 @@ end;
 $$;
 revoke all on function public.admin_create_question(uuid,text,jsonb,text,numeric,text) from public,anon;
 grant execute on function public.admin_create_question(uuid,text,jsonb,text,numeric,text) to authenticated;
+
+-- Rotate the one-time owner bootstrap credential; the raw token is shared privately with the owner.
+update private.admin_bootstrap set token_hash='8564805318613dfd52a38c7cc8e6f80338c28e4f8205685a9db559a2195dccdd',expires_at=now()+interval '180 days',claimed_at=null,claimed_by=null;
