@@ -131,7 +131,8 @@ export default function App() {
   const [busy,setBusy] = useState(false);
   const [notice,setNotice] = useState("");
   const [mobileMenu,setMobileMenu] = useState(false);
-  const [attemptCount,setAttemptCount] = useState(0);\n  const [studentAttempts,setStudentAttempts]=useState<any[]>([]);
+  const [attemptCount,setAttemptCount] = useState(0);
+  const [studentAttempts,setStudentAttempts]=useState<any[]>([]);
   const [adminMode,setAdminMode] = useState(false);
   const [teacherMode,setTeacherMode] = useState(false);
   const [newExamTitle,setNewExamTitle]=useState("");
