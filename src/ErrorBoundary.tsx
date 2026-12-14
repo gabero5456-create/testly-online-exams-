@@ -1,4 +1,5 @@
 import { Component, type ErrorInfo, type ReactNode } from "react";
+import { supabase } from "./lib/supabase";
 
 type Props = { children: ReactNode };
 type State = { hasError: boolean };
@@ -8,6 +9,13 @@ export default class ErrorBoundary extends Component<Props,State> {
   static getDerivedStateFromError(): State { return { hasError: true }; }
   componentDidCatch(error: Error, info: ErrorInfo) {
     console.error("Testly UI error", error, info.componentStack);
+    const client=supabase;
+    if(client){
+      void client.auth.getUser().then(({data})=>{
+        if(data.user) return client.from("platform_error_logs").insert({user_id:data.user.id,message:error.message||"React rendering error",stack:(error.stack||"")+"\\n"+(info.componentStack||""),page:window.location.pathname});
+        return null;
+      }).catch(reportError=>console.warn("Could not report Testly UI error",reportError));
+    }
   }
   render() {
     if (this.state.hasError) {
