@@ -1,5 +1,5 @@
 # TESTLY PROJECT HANDBOOK
-Last verified: 2026-12-14 21:55 UTC (Egypt time)
+Last verified: 2026-12-14 21:59 UTC (Egypt time)
 
 This is the canonical handoff note for continuing the Testly project across ChatGPT conversations. Start a new conversation with: "Continue the Testly project using TESTLY_PROJECT_HANDBOOK.md and the latest GitHub main branch."
 
@@ -19,7 +19,7 @@ This is the canonical handoff note for continuing the Testly project across Chat
 - sitemap: https://testly-online-exams.vercel.app/sitemap.xml
 - Vercel project: testly-online-exams (Vite, Node 22, Hobby/free).
 - Latest verified production deployment: dpl_EZmi9yMmCyRCeKU6v2h1ik53ng18, READY, production target, alias testly-online-exams.vercel.app. It includes the minimal homepage, mobile-first animated hero, question count and dashboard wisdom, plus dark-header white wordmark contrast fix.
-- Production verification on 2026-12-14 21:50 UTC: desktop 1920×824 and mobile 390×844; homepage has exactly two CTA buttons, no horizontal overflow, animated question-card visual, and all old homepage sections removed. Student and teacher buttons open the correct role-specific auth modal; protected routes remain gated; icon/robots/sitemap load. The first check found the white wordmark was on white header; corrected by making header dark navy. A final visual verification after this contrast fix is pending.
+- Production verification on 2026-12-14 21:50 UTC: desktop 1920×824 and mobile 390×844; homepage has exactly two CTA buttons, no horizontal overflow, animated question-card visual, and all old homepage sections removed. Student and teacher buttons open the correct role-specific auth modal; protected routes remain gated; icon/robots/sitemap load. The first check found the white wordmark was on white header; corrected by making header dark navy. Final visual verification after the contrast fix completed 21:59 UTC: PASS at 1512×770 desktop and 390×844 mobile. Header dark navy, white TESTLY visible with no dot/tagline, brain-chip icon visible. Exactly two entry CTAs, no old home sections, zero horizontal overflow; animation stays within bounds. Student/teacher CTAs open correct auth modals; /teacher and /control-room remain gated; icon/robots/sitemap HTTP 200. No runtime exceptions or console errors were observed.
 - Important deployment caveat: Vercel Git integration is NOT yet connected. A Browser Use session reached Vercel login and expired. Production was deployed using the Vercel deployment API with a source snapshot of files from GitHub main. Do not claim automatic GitHub-to-Vercel deploys until integration is connected and verified.
 
 ## Source repository
@@ -76,7 +76,7 @@ This is the canonical handoff note for continuing the Testly project across Chat
 - Student dashboard keeps real exam, subject, attempt and results functions after login. Displays available question count and a single compact "حكمة اليوم" card; no 24-hour rotation explanation or source text is shown.
 - Language-track names are rendered as English "Science" and "Math".
 - Student dashboard greeting includes the saved profile name; approved teacher dashboard greeting includes the saved profile name.
-- Homepage browser check at 390px mobile and desktop found no horizontal overflow. After initial issue white-on-white wordmark, dark header fix deployed; final visual verification pending.
+- Final production browser check at 1512×770 desktop and 390×844 mobile passed: dark header, white TESTLY, exact two CTA buttons, no removed sections, no horizontal overflow, animated preview within bounds, correct student/teacher modal flows, protected routes gated, and supporting assets HTTP 200.
 
 ## Latest requested changes
 - Replace the previous icon with blue brain + yellow/gold microchip rising from the brain, blue circuit traces/halo, with TESTLY white wordmark. New icon was generated and an SVG has been committed; verify visual rendering in header, auth modal, browser favicon, and social preview after deployment.
