@@ -529,11 +529,11 @@ export default function App() {
 
         <section className="home-section home-exams-section" id="home-exams">
           <div className="home-section-heading home-heading-row">
-            <div><span className="home-eyebrow">تدريب عملي</span><h2>ابدأ باختبار تجريبي</h2><p>نماذج تدريبية توضح لك تجربة الاختبارات على Testly.</p></div>
-            <span className="home-live-count"><BookOpen size={16}/> نماذج تدريبية</span>
+            <div><span className="home-eyebrow">تدريب عملي</span><h2>اختبارات منشورة</h2><p>اختار الاختبار المناسب لصفك ومادتك وابدأ التدريب.</p></div>
+            <span className="home-live-count"><BookOpen size={16}/> اختبارات متاحة</span>
           </div>
           <div className="home-exam-grid">
-            {exams.slice(0,3).map((exam,i)=><article className="home-exam-card" key={exam.id}>
+            {exams.slice(0,5).map((exam,i)=><article className="home-exam-card" key={exam.id}>
               <div className={`home-exam-icon home-exam-tone-${i%3}`}><BookOpen size={22}/></div>
               <span className="home-exam-subject">{exam.subjects?.name||"مادة دراسية"}</span>
               <h3>{exam.title}</h3><p>{exam.description}</p>
@@ -541,7 +541,7 @@ export default function App() {
               <button type="button" className="home-exam-action" onClick={()=>void startExam(exam)}>جرّب الاختبار <ArrowLeft size={16}/></button>
             </article>)}
           </div>
-          <p className="home-demo-note">ملحوظة: الاختبارات الظاهرة هنا نماذج تجريبية للتعريف بطريقة المنصة، والمحتوى الفعلي يتوسع مع نشر اختبارات المعلمين.</p>
+          <p className="home-demo-note">تقدر تسجل كطالب وتختار صفك لمشاهدة كل الاختبارات المنشورة المتاحة لموادك.</p>
         </section>
 
         <section className="home-section home-how-section" id="home-how">
