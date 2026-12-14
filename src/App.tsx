@@ -311,7 +311,7 @@ export default function App() {
     setAuthOpen(false);
     let profileRole:string|null=null;
     if(authUser){
-      const {data:profile}=await client.from("profiles").select("display_name,role,grade,track").eq("id",authUser.id).maybeSingle();
+      const {data:profile}=await client.from("profiles").select("display_name,role,grade,track,language_track").eq("id",authUser.id).maybeSingle();
       if(profile){
         profileRole=profile.role;
         setProfileName(profile.display_name||"");
