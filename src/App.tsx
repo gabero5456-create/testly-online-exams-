@@ -191,7 +191,7 @@ export default function App() {
     supabase.from("profiles").select("display_name,role,grade,track").eq("id",user.id).maybeSingle().then(({data})=>{
       if(data){setProfileName(data.display_name || "");setAdminMode(data.role==="admin");setTeacherMode(data.role==="teacher");setSelectedGrade(data.grade||"");setSelectedTrack(data.track||"");if(window.location.pathname==="/control-room"&&data.role!=="admin"){setView("admin");setNotice("أدخل رمز التفعيل الخاص بك لإعداد مدير المنصة.");}else if(window.location.pathname==="/control-room"&&data.role==="admin"){setView("admin");}void supabase.from("teacher_requests").select("id,status").eq("user_id",user.id).maybeSingle().then(({data:r})=>setTeacherRequest(r||null));}
     });
-    supabase.from("exam_attempts").select("id,exam_id,status,score,max_score,started_at,submitted_at").eq("student_id",user.id).order("created_at",{ascending:false}).limit(20).then(({data,count})=>{if(data)setStudentAttempts(data);if(count!==undefined&&count!==null)setAttemptCount(count);});
+    supabase.from("exam_attempts").select("id,exam_id,status,score,max_score,started_at,submitted_at").eq("student_id",user.id).order("created_at",{ascending:false}).limit(20).then(({data,count})=>{if(data)setStudentAttempts(data);setAttemptCount(count??data?.length??0);});
   },[user]);
   useEffect(()=>{
     if(!activeExam || result) return;
@@ -263,7 +263,7 @@ export default function App() {
     if(error){setNotice("تعذر إضافة السؤال: "+error.message);return;}
     setQuestionBody("");setQuestionOptions(["","","",""]);setQuestionExplanation("");setNotice("تمت إضافة السؤال والإجابة الصحيحة بأمان.");
   };
-  const logout=async()=>{if(supabase&&user){await supabase.from("student_presence").delete().eq("user_id",user.id);await supabase.auth.signOut();}setUser(null);setView("home");};
+  const logout=async()=>{if(supabase&&user){await supabase.from("student_presence").delete().eq("user_id",user.id);await supabase.auth.signOut();}setUser(null);setStudentAttempts([]);setAttemptCount(0);setView("home");};
   const authenticate=async()=>{
     if(!supabase){setNotice("الاتصال بقاعدة البيانات غير مكتمل حاليًا.");return;}
     setBusy(true);setNotice("");
