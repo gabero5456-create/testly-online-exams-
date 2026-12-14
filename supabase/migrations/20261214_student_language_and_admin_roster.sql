@@ -79,3 +79,29 @@ end;
 $$;
 revoke all on function public.request_teacher_access() from public,anon;
 grant execute on function public.request_teacher_access() to authenticated;
+
+create or replace function public.admin_create_question(
+  p_exam_id uuid,p_body text,p_options jsonb,p_correct_option_id text,
+  p_points numeric default 1,p_explanation text default ''
+)
+returns uuid language plpgsql security definer set search_path = ''
+as $$
+declare v_id uuid; v_allowed boolean;
+begin
+  select (select public.is_admin()) or exists(
+    select 1 from public.exams e join public.profiles p on p.id=e.created_by
+    where e.id=p_exam_id and e.created_by=(select auth.uid()) and p.role='teacher'
+  ) into v_allowed;
+  if not coalesce(v_allowed,false) then raise exception 'Admin or approved teacher access required'; end if;
+  if jsonb_typeof(p_options)<>'array' or jsonb_array_length(p_options)<2 then raise exception 'At least two options are required'; end if;
+  if not exists(select 1 from jsonb_array_elements(p_options) option where option->>'id'=p_correct_option_id) then raise exception 'Correct option must exist in options'; end if;
+  insert into public.questions(exam_id,body,options,points,position,explanation)
+  values(p_exam_id,p_body,p_options,p_points,coalesce((select max(position)+1 from public.questions where exam_id=p_exam_id),1),coalesce(p_explanation,''))
+  returning id into v_id;
+  insert into private.answer_keys(question_id,correct_option_id) values(v_id,p_correct_option_id);
+  update public.exams set total_points=coalesce((select sum(points)::integer from public.questions where exam_id=p_exam_id),0),updated_at=now() where id=p_exam_id;
+  return v_id;
+end;
+$$;
+revoke all on function public.admin_create_question(uuid,text,jsonb,text,numeric,text) from public,anon;
+grant execute on function public.admin_create_question(uuid,text,jsonb,text,numeric,text) to authenticated;
