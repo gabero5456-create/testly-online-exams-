@@ -1,5 +1,5 @@
 # TESTLY PROJECT HANDBOOK
-Last verified: 2026-12-14 21:43 UTC (Egypt time)
+Last verified: 2026-12-14 21:55 UTC (Egypt time)
 
 This is the canonical handoff note for continuing the Testly project across ChatGPT conversations. Start a new conversation with: "Continue the Testly project using TESTLY_PROJECT_HANDBOOK.md and the latest GitHub main branch."
 
@@ -18,8 +18,8 @@ This is the canonical handoff note for continuing the Testly project across Chat
 - robots: https://testly-online-exams.vercel.app/robots.txt
 - sitemap: https://testly-online-exams.vercel.app/sitemap.xml
 - Vercel project: testly-online-exams (Vite, Node 22, Hobby/free).
-- Latest verified production deployment: dpl_BXUnigN6PK9eFspR4xbm2e5DfL59, READY, production target, alias testly-online-exams.vercel.app.
-- Production URL verification on 2026-12-14 21:42 UTC: homepage visually loads; blue-brain/gold-chip icon appears in header and sign-in modal; white TESTLY wordmark appears on dark navy; /teacher and /control-room show authentication gates without exposing private content; robots.txt, sitemap.xml, and icon are available; no browser runtime/console errors were observed during this read-only check.
+- Latest verified production deployment: dpl_EZmi9yMmCyRCeKU6v2h1ik53ng18, READY, production target, alias testly-online-exams.vercel.app. It includes the minimal homepage, mobile-first animated hero, question count and dashboard wisdom, plus dark-header white wordmark contrast fix.
+- Production verification on 2026-12-14 21:50 UTC: desktop 1920×824 and mobile 390×844; homepage has exactly two CTA buttons, no horizontal overflow, animated question-card visual, and all old homepage sections removed. Student and teacher buttons open the correct role-specific auth modal; protected routes remain gated; icon/robots/sitemap load. The first check found the white wordmark was on white header; corrected by making header dark navy. A final visual verification after this contrast fix is pending.
 - Important deployment caveat: Vercel Git integration is NOT yet connected. A Browser Use session reached Vercel login and expired. Production was deployed using the Vercel deployment API with a source snapshot of files from GitHub main. Do not claim automatic GitHub-to-Vercel deploys until integration is connected and verified.
 
 ## Source repository
@@ -27,7 +27,7 @@ This is the canonical handoff note for continuing the Testly project across Chat
 - Default branch: main
 - Stack: React + Vite + TypeScript + Supabase.
 - GitHub Actions workflow: .github/workflows/build.yml; runs dependency install, npm audit --audit-level=high, and npm run build.
-- GitHub Actions run 98 succeeded on commit d4a6fd8a2c54f0bfdae8aedb0782d94cd89af235, which includes the latest app/logo CSS changes; npm install, audit and Vite TypeScript build were also successful in the latest Vercel deployment.
+- GitHub Actions run 98 succeeded on commit d4a6fd8a2c54f0bfdae8aedb0782d94cd89af235. Latest Vercel production build for commit 599131b4d26acc605014e061ee50b020dc5ec74f succeeded: npm install, audit (0 vulnerabilities), TypeScript check, and Vite production build.
 - Keep secrets out of the repository. Browser app uses Supabase publishable key only.
 
 ## Supabase
@@ -55,7 +55,7 @@ This is the canonical handoff note for continuing the Testly project across Chat
 - Daily wisdom rotation (50 sayings) changes every 24 hours; after the last item it remains until refreshed set is requested.
 - React error boundary and authenticated platform error logging; logging aids diagnosis but does not automatically repair code.
 - App checks version every 30 seconds; reload is deferred during an active exam.
-- Demo content exists: last checked 3 published exams and 9 questions; review/remove/replace demo data before public marketing.
+- Demo content exists: last checked 3 published exams, 9 questions, and 20 active subjects. Database count verification on 2026-12-14: 9 total questions, 3 exams (all published), 20 subjects. These are demo/sample records, not user-contributed exam bank size; do not imply a large populated library.
 
 ## Grade subject mapping
 - Grades 1–3 primary: Arabic, English, arithmetic.
@@ -68,6 +68,15 @@ This is the canonical handoff note for continuing the Testly project across Chat
 - Grade 3 secondary math: Arabic, English, pure math, applied math, chemistry, physics.
 - Grade 3 secondary literary: Arabic, English, history, geography, statistics.
 - Language track: arithmetic becomes Math and science becomes Science for primary/preparatory language tracks.
+
+## Latest release UI changes (2026-12-14)
+- Homepage now contains only the TESTLY brand header, a minimal animated visual, and exactly two entry buttons: student sign-in and teacher sign-in. No homepage statistics, grades, subjects catalog, old CTA, old wisdom strip, connection badge, or homepage footer.
+- The animated mock-question card is decorative only (not a real assessment) and has no additional clickable controls; only the two role-entry buttons open auth.
+- Wordmark is TESTLY only: no period and no tagline. Header uses dark navy so white wordmark is legible. Existing brain/chip SVG remains temporary until user supplies their final icon tomorrow.
+- Student dashboard keeps real exam, subject, attempt and results functions after login. Displays available question count and a single compact "حكمة اليوم" card; no 24-hour rotation explanation or source text is shown.
+- Language-track names are rendered as English "Science" and "Math".
+- Student dashboard greeting includes the saved profile name; approved teacher dashboard greeting includes the saved profile name.
+- Homepage browser check at 390px mobile and desktop found no horizontal overflow. After initial issue white-on-white wordmark, dark header fix deployed; final visual verification pending.
 
 ## Latest requested changes
 - Replace the previous icon with blue brain + yellow/gold microchip rising from the brain, blue circuit traces/halo, with TESTLY white wordmark. New icon was generated and an SVG has been committed; verify visual rendering in header, auth modal, browser favicon, and social preview after deployment.
