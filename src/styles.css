@@ -76,3 +76,7 @@
 }
 @media(max-width:380px){.interactive-visual{transform:scale(.84);min-height:315px;margin:-8px -14px}.minimal-copy h1{font-size:38px}.brand>span:last-child{font-size:17px}}
 @media(prefers-reduced-motion:reduce){.home-glow,.visual-orbit,.visual-card,.visual-chip,.visual-float{animation:none!important}}
+
+.dashboard-wisdom{margin:28px 0 12px;padding:20px 24px;border-radius:17px;background:linear-gradient(115deg,#171d43,#34316d 70%,#51458c);color:#fff;box-shadow:0 12px 30px #25204c18}
+.dashboard-wisdom .eyebrow{color:#c4c0ff}.dashboard-wisdom p{font-size:16px;font-weight:800;line-height:1.9;margin:8px 0 0;color:#fff}
+@media(max-width:650px){.dashboard-wisdom{padding:17px}.dashboard-wisdom p{font-size:14px}}
