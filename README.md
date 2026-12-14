@@ -65,4 +65,4 @@ npm run build
 
 ملاحظة: ربط GitHub التلقائي بمشروع Vercel لم يكتمل بعد؛ آخر نسخة إنتاجية رُفعت من ملفات المستودع مباشرة. لا تفترض أن كل commit جديد يُنشر تلقائيًا حتى يتم ربط Git والتحقق منه.
 
-للاستمرار بين المحادثات، اقرأ TESTLY_PROJECT_HANDBOOK.md أولًا.
+للاستمرار بين المحادثات، اقرأ TESTLY_PROJECT_HANDBOOK.md أولًا. آخر نسخة إنتاجية تم التحقق منها: dpl_9pz6NZCjPrRXeiGtxABFdFWshn3C.
