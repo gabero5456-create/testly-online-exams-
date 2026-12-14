@@ -154,7 +154,6 @@ export default function App() {
   const [mobileMenu,setMobileMenu] = useState(false);
   const [attemptCount,setAttemptCount] = useState(0);
   const [totalQuestionCount,setTotalQuestionCount] = useState<number|null>(null);
-  const [heroChoice,setHeroChoice] = useState(1);
   const [studentAttempts,setStudentAttempts]=useState([] as any[]);
   const [adminMode,setAdminMode] = useState(false);
   const [teacherMode,setTeacherMode] = useState(false);
@@ -451,7 +450,7 @@ export default function App() {
     <header className="topbar"><div className="nav-wrap">
       <button className="brand" onClick={()=>nav("home")} aria-label="Testly الرئيسية"><span className="brand-mark"><img src="/testly-icon.svg" alt="" /></span><span>TESTLY</span></button>
       <nav className="nav-links" aria-label="التنقل"></nav>
-      <div className="nav-actions">{user?<><span className="header-welcome">أهلاً، {profileName||"بك"}</span><button className="icon-btn" title="تسجيل الخروج" onClick={logout}><LogOut size={18}/></button></>:null}</div>
+      <div className="nav-actions">{view!=="home"&&user?<><span className="header-welcome">أهلاً، {profileName||"بك"}</span><button className="icon-btn" title="تسجيل الخروج" onClick={logout}><LogOut size={18}/></button></>:null}</div>
     </div></header>
     {notice&&<div className="notice" role="status">{notice}<button onClick={()=>setNotice("")}><X size={15}/></button></div>}
     {activeExam?<main className="exam-stage"><div className="exam-top"><button className="text-btn" onClick={()=>{if(confirm("هل تريد الخروج من الاختبار؟ قد تفقد إجاباتك.")){setActiveExam(null);setResult(null);}}}><X size={18}/> خروج</button><div><b>{activeExam.title}</b><span>السؤال {questionIndex+1} من {questions.length}</span></div><div className={"timer "+(remaining<60?"timer-danger":"")}><Clock3 size={17}/>{formatTime(remaining)}</div></div><div className="exam-progress"><span style={{width:((questionIndex+1)/questions.length*100)+"%"}}/></div><div className="exam-card"><div className="question-kicker">السؤال {String(questionIndex+1).padStart(2,"0")} <span>•</span> {currentQuestion?.points} درجة</div><h2>{currentQuestion?.body}</h2><div className="options-list">{currentQuestion?.options.map((o,i)=><button key={o.id} className={"option "+(answers[currentQuestion.id]===o.id?"option-selected":"")} onClick={()=>{setAnswers(a=>({...a,[currentQuestion.id]:o.id}));const attemptId=sessionStorage.getItem("testly_attempt");const client=supabase;if(client&&attemptId&&attemptId!=="demo"){answerSaveQueue.current=answerSaveQueue.current.catch(()=>null).then(async()=>{const saved=await client.from("attempt_answers").upsert({attempt_id:attemptId,question_id:currentQuestion.id,selected_option_id:o.id},{onConflict:"attempt_id,question_id"});if(saved.error)failedAnswerIds.current.add(currentQuestion.id);else failedAnswerIds.current.delete(currentQuestion.id);return saved;});}}}><span className="option-letter">{["أ","ب","ج","د"][i]||i+1}</span>{o.text}{answers[currentQuestion.id]===o.id&&<CheckCircle2 className="option-check" size={19}/>}</button>)}</div><div className="question-nav"><button className="btn btn-ghost" disabled={questionIndex===0} onClick={()=>setQuestionIndex(v=>v-1)}>السابق</button><span>{Object.keys(answers).length} / {questions.length} تمت الإجابة</span>{questionIndex<questions.length-1?<button className="btn btn-primary" onClick={()=>setQuestionIndex(v=>v+1)}>التالي <ChevronLeft size={17}/></button>:<button className="btn btn-success" onClick={()=>{if(confirm("تأكيد تسليم الاختبار؟"))void submitExam();}}>تسليم الاختبار <CheckCircle2 size={17}/></button>}</div></div><div className="question-dots">{questions.map((q,i)=><button key={q.id} className={(i===questionIndex?"dot-current ":"")+(answers[q.id]?"dot-answered":"")} onClick={()=>setQuestionIndex(i)}>{i+1}</button>)}</div></main>
@@ -477,7 +476,7 @@ export default function App() {
               <small>سؤال تجريبي · اختر إجابتك</small>
               <h2>إيه اللي بيخلّي التعلّم يثبت؟</h2>
               <div className="visual-options">
-                {["المحاولة والتدريب","الحفظ من غير فهم","تأجيل المذاكرة"].map((choice,i)=><button key={choice} className={heroChoice===i?"visual-option selected":"visual-option"} onClick={()=>setHeroChoice(i)}><span>{["أ","ب","ج"][i]}</span>{choice}{heroChoice===i&&<CheckCircle2 size={17}/>}</button>)}
+                {["المحاولة والتدريب","الحفظ من غير فهم","تأجيل المذاكرة"].map((choice,i)=><div key={choice} className={i===0?"visual-option selected":"visual-option"}><span>{["أ","ب","ج"][i]}</span>{choice}{i===0&&<CheckCircle2 size={17}/>}</div>)}
               </div>
               <div className="visual-card-foot"><span>تعلّم بخطوات صغيرة</span><span className="visual-dots"><i/><i/><i/><i/></span></div>
             </div>
