@@ -173,6 +173,7 @@ export default function App() {
   const [authStep,setAuthStep]=useState(1);
   const [selectedSubject,setSelectedSubject]=useState("");
   const [accountType,setAccountType]=useState<"student"|"teacher"|"admin">("student");
+  const [previewAnswer,setPreviewAnswer]=useState(0);
   const [teacherRequest,setTeacherRequest]=useState(null as any);
   const [teacherRequests,setTeacherRequests]=useState([] as any[]);
   const [onlineStudents,setOnlineStudents]=useState([] as any[]);
@@ -478,7 +479,7 @@ export default function App() {
               <small>سؤال تجريبي · اختر إجابتك</small>
               <h2>إيه اللي بيخلّي التعلّم يثبت؟</h2>
               <div className="visual-options">
-                {["المحاولة والتدريب","الحفظ من غير فهم","تأجيل المذاكرة"].map((choice,i)=><div key={choice} className={i===0?"visual-option selected":"visual-option"}><span>{["أ","ب","ج"][i]}</span>{choice}{i===0&&<CheckCircle2 size={17}/>}</div>)}
+                {["المحاولة والتدريب","الحفظ من غير فهم","تأجيل المذاكرة"].map((choice,i)=><button type="button" key={choice} aria-pressed={previewAnswer===i} className={previewAnswer===i?"visual-option selected":"visual-option"} onClick={()=>setPreviewAnswer(i)}><span>{["أ","ب","ج"][i]}</span>{choice}{previewAnswer===i&&<CheckCircle2 size={17}/>}</button>)}
               </div>
               <div className="visual-card-foot"><span>تعلّم بخطوات صغيرة</span><span className="visual-dots"><i/><i/><i/><i/></span></div>
             </div>
