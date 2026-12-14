@@ -88,7 +88,7 @@ export default function App() {
       return v-1;
     }),1000);
     return ()=>window.clearInterval(timer);
-  },[activeExam?.id,result]);
+  },[activeExam?.id,result,answers]);
   const filtered=useMemo(()=>exams.filter(e=>
     (subjectFilter==="all"||e.subject_id===subjectFilter) &&
     (e.title+" "+e.description+" "+(e.subjects?.name||"")).toLowerCase().includes(search.toLowerCase())
