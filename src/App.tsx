@@ -326,7 +326,8 @@ export default function App() {
     setNotice(decision==="approved"?"تمت الموافقة على طلب المعلم.":"تم رفض طلب المعلم.");
   };
 
-  const activeStudents=onlineStudents.filter(p=>adminUsers.some(u=>u.id===p.user_id&&u.role==="student"));\n  const currentQuestion=questions[questionIndex];
+  const activeStudents=onlineStudents.filter(p=>adminUsers.some(u=>u.id===p.user_id&&u.role==="student"));
+  const currentQuestion=questions[questionIndex];
   const nav=(v:View)=>{setView(v);setMobileMenu(false);setNotice("");};
   return <div className="app-shell">
     <header className="topbar"><div className="nav-wrap">
