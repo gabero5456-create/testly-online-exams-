@@ -128,6 +128,7 @@ export default function App() {
   const buildVersionRef=useRef("");
   const answerSaveQueue=useRef<Promise<any>>(Promise.resolve({error:null}));
   const failedAnswerIds=useRef(new Set<string>());
+  const submittingRef=useRef(false);
   const [view,setView] = useState<View>("home");
   const [subjects,setSubjects] = useState<Subject[]>(fallbackSubjects);
   const [exams,setExams] = useState<Exam[]>(fallbackExams);
@@ -265,20 +266,21 @@ export default function App() {
     } else {
       sessionStorage.setItem("testly_attempt","demo");
     }
-    answerSaveQueue.current=Promise.resolve({error:null});failedAnswerIds.current.clear();
+    answerSaveQueue.current=Promise.resolve({error:null});failedAnswerIds.current.clear();submittingRef.current=false;
     setQuestions(qs);setAnswers({});setQuestionIndex(0);setResult(null);setRemaining(exam.duration_minutes*60);setActiveExam(exam);setView("exams");setBusy(false);
   };
   const submitExam=async(expired=false)=>{
-    if(!activeExam || result) return;
+    if(!activeExam || result || submittingRef.current) return;
+    submittingRef.current=true;
     const attemptId=sessionStorage.getItem("testly_attempt");
     const client=supabase;
     if(client && attemptId && attemptId!=="demo"){
       await answerSaveQueue.current.catch(()=>null);
-      if(failedAnswerIds.current.size>0&&!expired){setNotice("تعذر حفظ إجابة واحدة على الأقل. تحقق من اتصال الإنترنت وحاول التسليم مرة أخرى.");return;}
+      if(failedAnswerIds.current.size>0&&!expired){submittingRef.current=false;setNotice("تعذر حفظ إجابة واحدة على الأقل. تحقق من اتصال الإنترنت وحاول التسليم مرة أخرى.");return;}
       const {data,error}=await client.rpc("submit_exam_attempt",{p_attempt_id:attemptId});
-      if(error){setNotice("تعذر تسليم الاختبار. تحقق من اتصالك ثم حاول.");return;}
+      if(error){submittingRef.current=false;setNotice("تعذر تسليم الاختبار. تحقق من اتصالك ثم حاول.");return;}
       const row=Array.isArray(data)?data[0]:data;
-      if(!row){setNotice("لم تصل نتيجة الاختبار. حاول تحديث الصفحة.");return;}
+      if(!row){submittingRef.current=false;setNotice("لم تصل نتيجة الاختبار. حاول تحديث الصفحة.");return;}
       setResult({score:Number(row.score),max:Number(row.max_score),correct:Number(row.correct_count),count:Number(row.question_count)});
       if(user){const {data:history}=await client.from("exam_attempts").select("id,exam_id,status,score,max_score,started_at,submitted_at").eq("student_id",user.id).order("created_at",{ascending:false}).limit(20);if(history)setStudentAttempts(history);}
     } else {
