@@ -262,10 +262,9 @@ export default function App() {
     if(!activeExam || result) return;
     const attemptId=sessionStorage.getItem("testly_attempt");
     if(supabase && attemptId && attemptId!=="demo"){
-      for(const q of questions){
-        const selected=answers[q.id]||null;
-        await supabase.from("attempt_answers").upsert({attempt_id:attemptId,question_id:q.id,selected_option_id:selected},{onConflict:"attempt_id,question_id"});
-      }
+      const saved=await Promise.all(questions.map(q=>supabase.from("attempt_answers").upsert({attempt_id:attemptId,question_id:q.id,selected_option_id:answers[q.id]||null},{onConflict:"attempt_id,question_id"})));
+      const saveFailure=saved.find(item=>item.error);
+      if(saveFailure?.error){setNotice("لم نتمكن من حفظ كل الإجابات. تأكد من اتصال الإنترنت وحاول التسليم مرة أخرى.");return;}
       const {data,error}=await supabase.rpc("submit_exam_attempt",{p_attempt_id:attemptId});
       if(error){setNotice("تعذر تسليم الاختبار. تحقق من اتصالك ثم حاول.");return;}
       const row=Array.isArray(data)?data[0]:data;
@@ -324,6 +323,10 @@ export default function App() {
         if(!profile.grade&&selectedGrade&&accountType==="student"){
           void client.from("profiles").update({grade:selectedGrade,track:selectedTrack||null,language_track:selectedLanguageTrack||null}).eq("id",authUser.id);
         }
+      }
+      if(accountType==="teacher"&&profileRole!=="teacher"){
+        const {error:requestError}=await client.rpc("request_teacher_access");
+        if(requestError)setNotice("تم تسجيل الدخول، لكن تعذر إرسال طلب المعلم: "+requestError.message);
       }
       const {data:request}=await client.from("teacher_requests").select("id,status").eq("user_id",authUser.id).maybeSingle();
       setTeacherRequest(request||null);
