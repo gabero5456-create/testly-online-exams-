@@ -112,3 +112,26 @@ This is the canonical handoff note for continuing the Testly project across Chat
 - Do not claim GitHub auto-deployment until Git integration is verified.
 - Keep changes minimal, test, commit, deploy only when user authorizes the release.
 - Never ask the user to repeat known project details; use this handbook.
+
+## Latest UI and competitor research (2026-12-15)
+- A new UI refresh branch `ui-refresh-kid-friendly-20261215` was created from current main commit `e2e51cae97962e609c29c77f74597173596d3009`. Commit `f21b1912dc91659c52eb967d37472439b50dd86b` adds a vivid, student-friendly palette (clear blue, teal, violet, coral and warm yellow), stronger contrast, differentiated student/teacher CTA styling, and responsive text wrapping/min-width fixes intended to prevent clipped labels. This branch is not merged or deployed yet; run CI and visual QA before release.
+- Teacher-platform public review refreshed:
+  - Ahmed Salah / mrahmedsalah.com: grade/learning-path discovery, clear math learning promise, practice/question bank and learner follow-up.
+  - Mohammed Ayman / mohammed-ayman.com: grade-specific course catalog, biology/earth science, teacher/student community and guardian-facing platform links.
+  - Khaled Sakr / khaled-sakr.com: illustrated explanations, interactive lesson exercises, continuous exams, organized course paths and student community.
+  - Ahmed El Gohary / 2026.ahmed-elgohary.com: grade/course selection, simplified explanations and exam models matching exam format.
+  - Eman Hassan / mrs-emanhassan.com: recorded lessons, recurring exams, ongoing student follow-up and course organization by grade.
+  - Mohamed Abdelmaaboud / latest.abdelmaaboud.com and abdelmaaboud.com: structured lesson → questions → practical experiments, searchable question references, progress tracking, interactive practice, academic/technical support and recognition of top students.
+- Ten additional external assessment platforms reviewed as product references (not proposed as outbound links or integrations inside Testly):
+  1. Kahoot! — live game-based review, varied question types and media.
+  2. Wayground (formerly Quizizz) — varied question types, homework/live modes, accessibility tools and class reports.
+  3. Google Forms — answer keys, points and automatic feedback.
+  4. Microsoft Forms — timed quizzes, auto-submit at timeout, real-time analytics and Excel export.
+  5. Moodle Quiz — reusable categorized question bank, random questions and question-level reports.
+  6. ClassMarker — randomized question banks, timed exams, bookmarks, multilingual interface, proctoring and detailed results.
+  7. ProProfs Quiz Maker — quiz authoring assistance, feedback, group/individual reports and certificates.
+  8. FlexiQuiz — multiple question types, question banks, timers, save/resume, certificates, learning paths and detailed analytics.
+  9. Socrative — live class response monitoring, class-level accuracy and post-activity reports.
+  10. Exam.net — secure browser/lockdown mode, PDF exam import, accommodations and online/offline exam delivery.
+- Product recommendations for Testly (prioritize by value and implementation safety): (a) richer question types with safe server-side grading, (b) per-question explanations and feedback after submission, (c) bookmark/mark-for-review and clear answered/unanswered navigation, (d) randomized question/answer order from categorized banks, (e) teacher class/group analytics with question-level misconception insights, (f) structured course → lesson → practice → exam progression, (g) progress reports and student recognition, (h) media-rich questions and accessible visual supports. Do not copy external content, brand assets, or paid course materials. Any major data-model feature should be designed and security-reviewed before implementation.
+- Current sample-content caveat remains: database contains only demo/sample exam data; do not imply a large populated question bank.
