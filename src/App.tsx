@@ -132,7 +132,7 @@ export default function App() {
   const [notice,setNotice] = useState("");
   const [mobileMenu,setMobileMenu] = useState(false);
   const [attemptCount,setAttemptCount] = useState(0);
-  const [studentAttempts,setStudentAttempts]=useState<any[]>([]);
+  const [studentAttempts,setStudentAttempts]=useState([] as any[]);
   const [adminMode,setAdminMode] = useState(false);
   const [teacherMode,setTeacherMode] = useState(false);
   const [newExamTitle,setNewExamTitle]=useState("");
@@ -149,13 +149,13 @@ export default function App() {
   const [selectedTrack,setSelectedTrack]=useState("");
   const [selectedSubject,setSelectedSubject]=useState("");
   const [accountType,setAccountType]=useState<"student"|"teacher">("student");
-  const [teacherRequest,setTeacherRequest]=useState<any>(null);
-  const [teacherRequests,setTeacherRequests]=useState<any[]>([]);
-  const [onlineStudents,setOnlineStudents]=useState<any[]>([]);
-  const [adminUsers,setAdminUsers]=useState<any[]>([]);
-  const [adminAttempts,setAdminAttempts]=useState<any[]>([]);
+  const [teacherRequest,setTeacherRequest]=useState(null as any);
+  const [teacherRequests,setTeacherRequests]=useState([] as any[]);
+  const [onlineStudents,setOnlineStudents]=useState([] as any[]);
+  const [adminUsers,setAdminUsers]=useState([] as any[]);
+  const [adminAttempts,setAdminAttempts]=useState([] as any[]);
   const [adminBootstrapToken,setAdminBootstrapToken]=useState("");
-  const [adminErrors,setAdminErrors]=useState<any[]>([]);
+  const [adminErrors,setAdminErrors]=useState([] as any[]);
 
   useEffect(()=>{
     const checkForUpdate=async()=>{
