@@ -228,7 +228,7 @@ export default function App() {
         void client.from("teacher_requests").select("id,status").eq("user_id",user.id).maybeSingle().then(({data:r})=>setTeacherRequest(r||null));
       }
     });
-    client.from("exam_attempts").select("id,exam_id,status,score,max_score,started_at,submitted_at").eq("student_id",user.id).order("created_at",{ascending:false}).limit(20).then(({data,count})=>{
+    client.from("exam_attempts").select("id,exam_id,status,score,max_score,started_at,submitted_at",{count:"exact"}).eq("student_id",user.id).order("created_at",{ascending:false}).limit(20).then(({data,count})=>{
       if(data)setStudentAttempts(data);setAttemptCount(count??data?.length??0);
     });
   },[user]);
