@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /control-room
+Disallow: /teacher
+
+Sitemap: https://testly-online-exams.vercel.app/sitemap.xml
