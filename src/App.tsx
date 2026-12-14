@@ -191,7 +191,11 @@ export default function App() {
   },[activeExam]);
   useEffect(()=>{
     if(!supabase) return;
-    supabase.auth.getSession().then(({data})=>setUser(data.session?.user ?? null));
+    supabase.auth.getSession().then(({data})=>{
+      const sessionUser=data.session?.user??null;
+      setUser(sessionUser);
+      if(window.location.pathname==="/control-room"&&!sessionUser){setAuthMode("signin");setAuthOpen(true);setNotice("سجّل الدخول بحساب مدير المنصة للوصول إلى لوحة الإدارة.");}
+    });
     const {data:{subscription}}=supabase.auth.onAuthStateChange((_event,session)=>setUser(session?.user ?? null));
     return ()=>subscription.unsubscribe();
   },[]);
