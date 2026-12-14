@@ -188,11 +188,23 @@ export default function App() {
     });
   },[]);
   useEffect(()=>{
-    if(!supabase || !user) return;
-    supabase.from("profiles").select("display_name,role,grade,track").eq("id",user.id).maybeSingle().then(({data})=>{
-      if(data){setProfileName(data.display_name || "");setAdminMode(data.role==="admin");setTeacherMode(data.role==="teacher");setSelectedGrade(data.grade||"");setSelectedTrack(data.track||"");if(window.location.pathname==="/control-room"&&data.role!=="admin"){setView("admin");setNotice("أدخل رمز التفعيل الخاص بك لإعداد مدير المنصة.");}else if(window.location.pathname==="/control-room"&&data.role==="admin"){setView("admin");}void supabase.from("teacher_requests").select("id,status").eq("user_id",user.id).maybeSingle().then(({data:r})=>setTeacherRequest(r||null));}
+    const client=supabase;
+    if(!client||!user)return;
+    client.from("profiles").select("display_name,role,grade,track").eq("id",user.id).maybeSingle().then(({data})=>{
+      if(data){
+        setProfileName(data.display_name||"");setAdminMode(data.role==="admin");setTeacherMode(data.role==="teacher");
+        setSelectedGrade(data.grade||"");setSelectedTrack(data.track||"");
+        if(window.location.pathname==="/control-room"){
+          setView("admin");
+          if(data.role!=="admin")setNotice("أدخل رمز التفعيل الخاص بك لإعداد مدير المنصة.");
+        }
+        void client.from("teacher_requests").select("id,status").eq("user_id",user.id).maybeSingle().then(({data:r})=>setTeacherRequest(r||null));
+      }
     });
-    supabase.from("exam_attempts").select("id,exam_id,status,score,max_score,started_at,submitted_at").eq("student_id",user.id).order("created_at",{ascending:false}).limit(20).then(({data,count})=>{if(data)setStudentAttempts(data);setAttemptCount(count??data?.length??0);});
+    client.from("exam_attempts").select("id,exam_id,status,score,max_score,started_at,submitted_at").eq("student_id",user.id).order("created_at",{ascending:false}).limit(20).then(({data,count})=>{
+      if(data)setStudentAttempts(data);setAttemptCount(count??data?.length??0);
+    });
+  },[user]);
   },[user]);
   useEffect(()=>{
     if(!activeExam || result) return;
@@ -322,9 +334,10 @@ export default function App() {
     setAccountType(type);setAuthMode("signup");setAuthOpen(true);setNotice(type==="teacher"?"أنشئ حساب معلم، وسيصل طلبك للإدارة للمراجعة.":"أنشئ حساب طالب وابدأ رحلتك التعليمية.");
   };
   useEffect(()=>{
-    if(!supabase||!user)return;
+    const client=supabase;
+    if(!client||!user)return;
     const report=(message:string,stack?:string)=>{
-      void supabase.from("platform_error_logs").insert({user_id:user.id,message:message.slice(0,1000),stack:stack?.slice(0,3000)||null,page:window.location.pathname});
+      void client.from("platform_error_logs").insert({user_id:user.id,message:message.slice(0,1000),stack:stack?.slice(0,3000)||null,page:window.location.pathname});
     };
     const onError=(event:ErrorEvent)=>report(event.message,event.error?.stack);
     const onRejection=(event:PromiseRejectionEvent)=>{
@@ -335,26 +348,31 @@ export default function App() {
     window.addEventListener("unhandledrejection",onRejection);
     return ()=>{window.removeEventListener("error",onError);window.removeEventListener("unhandledrejection",onRejection);};
   },[user]);
+  },[user]);
   useEffect(()=>{
-    if(!supabase||!user)return;
-    const beat=()=>{void supabase.from("student_presence").upsert({user_id:user.id,last_seen_at:new Date().toISOString(),page:view},{onConflict:"user_id"});};
+    const client=supabase;
+    if(!client||!user)return;
+    const beat=()=>{void client.from("student_presence").upsert({user_id:user.id,last_seen_at:new Date().toISOString(),page:view},{onConflict:"user_id"});};
     beat();const timer=window.setInterval(beat,30000);
     return ()=>window.clearInterval(timer);
   },[user,view]);
+  },[user,view]);
   useEffect(()=>{
-    if(!supabase||!adminMode)return;
+    const client=supabase;
+    if(!client||!adminMode)return;
     const refresh=async()=>{
       const [p,t,u,a,errs]=await Promise.all([
-        supabase.from("student_presence").select("user_id,last_seen_at,page").gte("last_seen_at",new Date(Date.now()-90000).toISOString()).order("last_seen_at",{ascending:false}),
-        supabase.from("teacher_requests").select("id,user_id,display_name,email,requested_at,status").order("requested_at",{ascending:false}),
-        supabase.from("profiles").select("id,display_name,role,grade,track,created_at").order("created_at",{ascending:false}).limit(200),
-        supabase.from("exam_attempts").select("*").order("created_at",{ascending:false}).limit(100),
-        supabase.from("platform_error_logs").select("id,user_id,message,page,created_at").order("created_at",{ascending:false}).limit(50)
+        client.from("student_presence").select("user_id,last_seen_at,page").gte("last_seen_at",new Date(Date.now()-90000).toISOString()).order("last_seen_at",{ascending:false}),
+        client.from("teacher_requests").select("id,user_id,display_name,email,requested_at,status").order("requested_at",{ascending:false}),
+        client.from("profiles").select("id,display_name,role,grade,track,created_at").order("created_at",{ascending:false}).limit(200),
+        client.from("exam_attempts").select("*").order("created_at",{ascending:false}).limit(100),
+        client.from("platform_error_logs").select("id,user_id,message,page,created_at").order("created_at",{ascending:false}).limit(50)
       ]);
       if(p.data)setOnlineStudents(p.data);if(t.data)setTeacherRequests(t.data);if(u.data)setAdminUsers(u.data);if(a.data)setAdminAttempts(a.data);if(errs.data)setAdminErrors(errs.data);
     };
     void refresh();const timer=window.setInterval(()=>void refresh(),20000);
     return ()=>window.clearInterval(timer);
+  },[adminMode,user]);
   },[adminMode,user]);
   const claimAdmin=async()=>{
     if(!supabase||!adminBootstrapToken.trim())return;
