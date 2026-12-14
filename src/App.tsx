@@ -203,6 +203,7 @@ export default function App() {
       const requestedPath=window.location.pathname;
       if((requestedPath==="/control-room"||requestedPath==="/teacher")&&!sessionUser){
         if(requestedPath==="/teacher")setAccountType("teacher");
+        if(requestedPath==="/control-room")setAccountType("admin");
         setAuthMode("signin");setAuthOpen(true);
         setNotice(requestedPath==="/teacher"?"سجّل دخولك بحساب معلم معتمد لفتح لوحة المعلم.":"سجّل الدخول بحساب مدير المنصة للوصول إلى لوحة الإدارة.");
       }
