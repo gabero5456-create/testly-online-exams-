@@ -96,3 +96,5 @@
 @keyframes auth-enter{from{opacity:0;transform:translateY(16px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
 @media(max-width:600px){.auth-page-backdrop{align-items:stretch}.auth-modal-page{width:100%;max-height:none;min-height:100svh;border:0;border-radius:0;padding:calc(28px + env(safe-area-inset-top)) 23px calc(26px + env(safe-area-inset-bottom));display:flex;flex-direction:column;justify-content:center}.auth-modal-page .modal-close{top:calc(17px + env(safe-area-inset-top));left:17px}.auth-modal-page .auth-mark{width:58px;height:58px;margin-bottom:15px}.auth-modal-page h2{font-size:23px}.auth-modal-page label{font-size:12px}.auth-modal-page label input,.auth-modal-page label select{font-size:16px;padding:14px}.auth-modal-page .btn{min-height:50px;font-size:14px}}
 @media(prefers-reduced-motion:reduce){.auth-modal-page{animation:none}}
+
+.visual-option{cursor:pointer;font:inherit}.visual-option:focus-visible{outline:3px solid #8a94ff;outline-offset:3px}
