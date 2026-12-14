@@ -9,7 +9,7 @@ export const supabase = isSupabaseConfigured ? createClient(url!, key!) : null;
 export type Subject = { id: string; name: string; slug: string; color: string };
 export type Exam = {
   id: string; title: string; description: string; grade: string;
-  duration_minutes: number; total_points: number; subject_id: string;
+  duration_minutes: number; total_points: number; subject_id: string; is_published?: boolean;
   subjects?: { name: string } | null;
 };
 export type Question = {
