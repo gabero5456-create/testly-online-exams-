@@ -284,7 +284,7 @@ const wisdomToday=dailyWisdom[Math.floor(Date.now()/86400000)%dailyWisdom.length
         <button className={view==="exams"?"nav-active":""} onClick={()=>nav("exams")}>الاختبارات</button>
         <button className={view==="dashboard"?"nav-active":""} onClick={()=>nav("dashboard")}>لوحة الطالب</button>
         
-      </nav>
+        {teacherMode&&<button className={view==="teacher"?"nav-active":""} onClick={()=>nav("teacher")}>مساحة المعلم</button>}\n      </nav>
       <div className="nav-actions">{user?<><button className="user-chip" onClick={()=>nav("profile")}><span className="avatar">{(profileName||user.email||"ط").slice(0,1).toUpperCase()}</span><span>{profileName||"حسابي"}</span></button><button className="icon-btn" title="تسجيل الخروج" onClick={logout}><LogOut size={18}/></button></>:<button className="btn btn-primary btn-small" onClick={()=>setAuthOpen(true)}><LogIn size={16}/> دخول / حساب جديد</button>}<button className="mobile-toggle" onClick={()=>setMobileMenu(v=>!v)}><Menu/></button></div>
     </div></header>
     {notice&&<div className="notice" role="status">{notice}<button onClick={()=>setNotice("")}><X size={15}/></button></div>}
