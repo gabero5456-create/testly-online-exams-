@@ -48,7 +48,7 @@ begin
   return query
     select p.id,p.display_name,u.email,p.role,p.grade,p.track,p.language_track,p.account_status,p.created_at
     from public.profiles p join auth.users u on u.id=p.id
-    order by p.created_at desc limit 1000;
+    order by p.created_at desc;
 end;
 $$;
 revoke all on function public.admin_list_users() from public,anon;
