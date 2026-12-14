@@ -400,7 +400,7 @@ export default function App() {
         client.from("student_presence").select("user_id,last_seen_at,page").gte("last_seen_at",new Date(Date.now()-90000).toISOString()).order("last_seen_at",{ascending:false}),
         client.from("teacher_requests").select("id,user_id,display_name,email,requested_at,status").order("requested_at",{ascending:false}),
         client.rpc("admin_list_users"),
-        client.from("exam_attempts").select("*").order("created_at",{ascending:false}).limit(100),
+        client.from("exam_attempts").select("*").order("created_at",{ascending:false}),
         client.from("platform_error_logs").select("id,user_id,message,page,created_at").order("created_at",{ascending:false}).limit(50),
         client.from("exams").select("id,title,description,grade,duration_minutes,total_points,subject_id,is_published,subjects(name)").order("created_at",{ascending:false})
       ]);
