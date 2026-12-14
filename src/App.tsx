@@ -261,14 +261,17 @@ export default function App() {
   const submitExam=async()=>{
     if(!activeExam || result) return;
     const attemptId=sessionStorage.getItem("testly_attempt");
-    if(supabase && attemptId && attemptId!=="demo"){
-      const saved=await Promise.all(questions.map(q=>supabase.from("attempt_answers").upsert({attempt_id:attemptId,question_id:q.id,selected_option_id:answers[q.id]||null},{onConflict:"attempt_id,question_id"})));
+    const client=supabase;
+    if(client && attemptId && attemptId!=="demo"){
+      const saved=await Promise.all(questions.map(q=>client.from("attempt_answers").upsert({attempt_id:attemptId,question_id:q.id,selected_option_id:answers[q.id]||null},{onConflict:"attempt_id,question_id"})));
       const saveFailure=saved.find(item=>item.error);
       if(saveFailure?.error){setNotice("لم نتمكن من حفظ كل الإجابات. تأكد من اتصال الإنترنت وحاول التسليم مرة أخرى.");return;}
-      const {data,error}=await supabase.rpc("submit_exam_attempt",{p_attempt_id:attemptId});
+      const {data,error}=await client.rpc("submit_exam_attempt",{p_attempt_id:attemptId});
       if(error){setNotice("تعذر تسليم الاختبار. تحقق من اتصالك ثم حاول.");return;}
       const row=Array.isArray(data)?data[0]:data;
-      setResult({score:Number(row.score),max:Number(row.max_score),correct:Number(row.correct_count),count:Number(row.question_count)});if(supabase&&user){const {data:history}=await supabase.from("exam_attempts").select("id,exam_id,status,score,max_score,started_at,submitted_at").eq("student_id",user.id).order("created_at",{ascending:false}).limit(20);if(history)setStudentAttempts(history);}
+      if(!row){setNotice("لم تصل نتيجة الاختبار. حاول تحديث الصفحة.");return;}
+      setResult({score:Number(row.score),max:Number(row.max_score),correct:Number(row.correct_count),count:Number(row.question_count)});
+      if(user){const {data:history}=await client.from("exam_attempts").select("id,exam_id,status,score,max_score,started_at,submitted_at").eq("student_id",user.id).order("created_at",{ascending:false}).limit(20);if(history)setStudentAttempts(history);}
     } else {
       const got=questions.filter(q=>answers[q.id]===correct[q.id]).length;
       setResult({score:got,max:questions.length,correct:got,count:questions.length});
