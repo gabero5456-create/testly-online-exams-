@@ -205,7 +205,6 @@ export default function App() {
       if(data)setStudentAttempts(data);setAttemptCount(count??data?.length??0);
     });
   },[user]);
-  },[user]);
   useEffect(()=>{
     if(!activeExam || result) return;
     const timer=window.setInterval(()=>setRemaining(v=>{
@@ -348,14 +347,12 @@ export default function App() {
     window.addEventListener("unhandledrejection",onRejection);
     return ()=>{window.removeEventListener("error",onError);window.removeEventListener("unhandledrejection",onRejection);};
   },[user]);
-  },[user]);
   useEffect(()=>{
     const client=supabase;
     if(!client||!user)return;
     const beat=()=>{void client.from("student_presence").upsert({user_id:user.id,last_seen_at:new Date().toISOString(),page:view},{onConflict:"user_id"});};
     beat();const timer=window.setInterval(beat,30000);
     return ()=>window.clearInterval(timer);
-  },[user,view]);
   },[user,view]);
   useEffect(()=>{
     const client=supabase;
@@ -372,7 +369,6 @@ export default function App() {
     };
     void refresh();const timer=window.setInterval(()=>void refresh(),20000);
     return ()=>window.clearInterval(timer);
-  },[adminMode,user]);
   },[adminMode,user]);
   const claimAdmin=async()=>{
     if(!supabase||!adminBootstrapToken.trim())return;
