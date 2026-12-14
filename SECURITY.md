@@ -14,14 +14,13 @@
 - Administrative RPC functions verify administrator privileges inside the database before returning or changing platform-wide data.
 - Supabase also flags six `SECURITY DEFINER` RPC functions because authenticated users can call them. This is intentional for the app's workflows; execution is revoked from `public` and `anon`, and each function checks the caller's identity, role, ownership, or one-time token before acting.
 
-## Outstanding Supabase advisor item
-Supabase currently reports that `private.admin_bootstrap` has RLS disabled. Direct table privileges for `anon` and `authenticated` are revoked, and the table is accessed by the one-time administrator-claim function. The advisor's suggested SQL is:
-
-```sql
-ALTER TABLE "private"."admin_bootstrap" ENABLE ROW LEVEL SECURITY;
-```
-
-This change has deliberately **not** been applied automatically. Review the function/table ownership and test the one-time claim flow before applying the remediation, because enabling RLS without suitable access behavior can block the bootstrap path.
+## Private tables and Supabase advisor findings
+- Row Level Security is enabled on `private.admin_bootstrap` and `private.answer_keys`.
+- These private tables intentionally have no direct client policies. Direct privileges for `anon` and `authenticated` are revoked; browser clients must not query them directly.
+- Trusted database-owned SECURITY DEFINER functions access the private records as needed and validate the caller, role, ownership, or one-time token before acting.
+- Supabase may report an informational `rls_enabled_no_policy` finding for these tables. This is expected for private tables with no direct client access; do not add permissive policies just to silence the advisor.
+- Supabase also reports six SECURITY DEFINER functions callable by authenticated users. These are intended app RPCs; keep their internal authorization checks and do not grant execution to `anon` or `public`.
+- Re-review function definitions and grants whenever adding or changing RPCs. Never assume SECURITY DEFINER alone is sufficient authorization.
 
 ## Error reporting
 - React rendering errors and authenticated browser errors are recorded in `public.platform_error_logs`.
