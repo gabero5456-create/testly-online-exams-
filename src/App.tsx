@@ -295,7 +295,7 @@ export default function App() {
   useEffect(()=>{
     if(!supabase||!adminMode)return;
     const refresh=async()=>{
-      const [p,t,u]=await Promise.all([
+      const [p,t,u,a]=await Promise.all([
         supabase.from("student_presence").select("user_id,last_seen_at,page").gte("last_seen_at",new Date(Date.now()-90000).toISOString()).order("last_seen_at",{ascending:false}),
         supabase.from("teacher_requests").select("id,user_id,display_name,email,requested_at,status").order("requested_at",{ascending:false}),
         supabase.from("profiles").select("id,display_name,role,grade,track,created_at").order("created_at",{ascending:false}).limit(200)
