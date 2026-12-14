@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowLeft, ArrowUpLeft, BookOpen, CheckCircle2, ChevronLeft, Clock3, GraduationCap, LayoutDashboard, LogIn, LogOut, Menu, Search, ShieldCheck, Sparkles, Target, Trophy, UserRound, X } from "lucide-react";
 import { isSupabaseConfigured, supabase, type Exam, type Question, type Subject } from "./lib/supabase";
 
@@ -108,7 +108,7 @@ const dailyWisdom=[
 const wisdomToday=dailyWisdom[Math.floor(Date.now()/86400000)%dailyWisdom.length];
 
 export default function App() {
-  const [view,setView] = useState<View>("home");
+  const buildVersionRef=useRef("");\n  const [view,setView] = useState<View>("home");
   const [subjects,setSubjects] = useState<Subject[]>(fallbackSubjects);
   const [exams,setExams] = useState<Exam[]>(fallbackExams);
   const [user,setUser] = useState<User|null>(null);
