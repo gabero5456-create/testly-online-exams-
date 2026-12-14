@@ -12,6 +12,7 @@
 - Final scoring is calculated by a database function that verifies the attempt belongs to the signed-in student.
 - Teacher accounts begin as students. Teacher access is granted only after an administrator approves a request.
 - Administrative RPC functions verify administrator privileges inside the database before returning or changing platform-wide data.
+- Supabase also flags six `SECURITY DEFINER` RPC functions because authenticated users can call them. This is intentional for the app's workflows; execution is revoked from `public` and `anon`, and each function checks the caller's identity, role, ownership, or one-time token before acting.
 
 ## Outstanding Supabase advisor item
 Supabase currently reports that `private.admin_bootstrap` has RLS disabled. Direct table privileges for `anon` and `authenticated` are revoked, and the table is accessed by the one-time administrator-claim function. The advisor's suggested SQL is:
