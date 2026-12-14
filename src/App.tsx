@@ -199,7 +199,12 @@ export default function App() {
     supabase.auth.getSession().then(({data})=>{
       const sessionUser=data.session?.user??null;
       setUser(sessionUser);
-      if(window.location.pathname==="/control-room"&&!sessionUser){setAuthMode("signin");setAuthOpen(true);setNotice("سجّل الدخول بحساب مدير المنصة للوصول إلى لوحة الإدارة.");}
+      const requestedPath=window.location.pathname;
+      if((requestedPath==="/control-room"||requestedPath==="/teacher")&&!sessionUser){
+        if(requestedPath==="/teacher")setAccountType("teacher");
+        setAuthMode("signin");setAuthOpen(true);
+        setNotice(requestedPath==="/teacher"?"سجّل دخولك بحساب معلم معتمد لفتح لوحة المعلم.":"سجّل الدخول بحساب مدير المنصة للوصول إلى لوحة الإدارة.");
+      }
     });
     const {data:{subscription}}=supabase.auth.onAuthStateChange((_event,session)=>setUser(session?.user ?? null));
     return ()=>subscription.unsubscribe();
@@ -221,9 +226,13 @@ export default function App() {
       if(data){
         setProfileName(data.display_name||"");setAdminMode(data.role==="admin");setTeacherMode(data.role==="teacher");
         setSelectedGrade(data.grade||"");setSelectedTrack(data.track||"");setSelectedLanguageTrack(data.language_track||"");
-        if(window.location.pathname==="/control-room"){
+        const requestedPath=window.location.pathname;
+        if(requestedPath==="/control-room"){
           setView("admin");
           if(data.role!=="admin")setNotice("أدخل رمز التفعيل الخاص بك لإعداد مدير المنصة.");
+        }else if(requestedPath==="/teacher"){
+          if(data.role==="teacher"){setView("teacher");setNotice("أهلاً بيك في لوحة المعلم على Testly.");}
+          else{setView("dashboard");setNotice("لوحة المعلم متاحة للحسابات المعتمدة فقط. يمكنك تقديم طلب اعتماد من تسجيل الدخول كمعلم.");}
         }
         void client.from("teacher_requests").select("id,status").eq("user_id",user.id).maybeSingle().then(({data:r})=>setTeacherRequest(r||null));
       }
@@ -352,6 +361,9 @@ export default function App() {
     if(window.location.pathname==="/control-room"){
       if(profileRole==="admin"){setView("admin");setNotice("أهلاً بيك في لوحة إدارة Testly.");}
       else{setView("admin");setNotice("أدخل رمز التفعيل الخاص بك لإعداد مدير المنصة.");}
+    }else if(window.location.pathname==="/teacher"){
+      if(profileRole==="teacher"){setView("teacher");setNotice("أهلاً بيك في لوحة المعلم على Testly.");}
+      else{setView("dashboard");setNotice("تم تسجيل دخولك. طلب اعتماد المعلم قيد المراجعة، وستظهر لوحة المعلم بعد الموافقة.");}
     }else{
       if(profileRole==="teacher")nav("teacher");else nav("dashboard");
       setNotice(accountType==="teacher"?"تم إنشاء حسابك، وطلب المعلم قيد مراجعة الإدارة.":"أهلًا بيك في Testly!");
