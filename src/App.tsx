@@ -152,6 +152,20 @@ export default function App() {
   const [adminUsers,setAdminUsers]=useState<any[]>([]);
 
   useEffect(()=>{
+    const checkForUpdate=async()=>{
+      try{
+        const response=await fetch("/version.json?check="+Date.now(),{cache:"no-store"});
+        if(!response.ok)return;
+        const data=await response.json() as {buildId?:string};
+        if(!buildVersionRef.current){buildVersionRef.current=data.buildId||"";return;}
+        if(data.buildId&&data.buildId!==buildVersionRef.current&&!activeExam){window.location.reload();}
+      }catch(error){console.warn("Testly update check temporarily unavailable",error);}
+    };
+    void checkForUpdate();
+    const timer=window.setInterval(()=>void checkForUpdate(),30000);
+    return ()=>window.clearInterval(timer);
+  },[activeExam]);
+  useEffect(()=>{
     if(!supabase) return;
     supabase.auth.getSession().then(({data})=>setUser(data.session?.user ?? null));
     const {data:{subscription}}=supabase.auth.onAuthStateChange((_event,session)=>setUser(session?.user ?? null));
