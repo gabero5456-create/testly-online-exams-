@@ -172,7 +172,7 @@ export default function App() {
   const [selectedLanguageTrack,setSelectedLanguageTrack]=useState("");
   const [authStep,setAuthStep]=useState(1);
   const [selectedSubject,setSelectedSubject]=useState("");
-  const [accountType,setAccountType]=useState<"student"|"teacher">("student");
+  const [accountType,setAccountType]=useState<"student"|"teacher"|"admin">("student");
   const [teacherRequest,setTeacherRequest]=useState(null as any);
   const [teacherRequests,setTeacherRequests]=useState([] as any[]);
   const [onlineStudents,setOnlineStudents]=useState([] as any[]);
