@@ -67,6 +67,6 @@ npm run build
 
 الموقع منشور على https://testly-online-exams.vercel.app/ . مسار المعلم: /teacher ، ومسار الإدارة: /control-room .
 
-ملاحظة: ربط GitHub التلقائي بمشروع Vercel لم يكتمل بعد؛ آخر نسخة إنتاجية رُفعت من ملفات المستودع مباشرة. لا تفترض أن كل commit جديد يُنشر تلقائيًا حتى يتم ربط Git والتحقق منه.
+ربط GitHub التلقائي بمشروع Vercel اكتمل وتم التحقق منه؛ كل push إلى main يبدأ نشرًا تلقائيًا على المشروع الحالي.
 
-للاستمرار بين المحادثات، اقرأ TESTLY_PROJECT_HANDBOOK.md أولًا. آخر نسخة إنتاجية تم التحقق منها: dpl_42ULLfx3CvZFkqkqXHThAjr95jeD (commit 97a07d59c2a2fd229cea09fb8c1493696cba2d08).
+للاستمرار بين المحادثات، اقرأ TESTLY_PROJECT_HANDBOOK.md أولًا. آخر نسخة إنتاجية تم التحقق منها: dpl_Bxo7N3roD5rx5gh991bubVr9Ghbv (commit e2e51cae97962e609c29c77f74597173596d3009).

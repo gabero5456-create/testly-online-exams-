@@ -1,12 +1,12 @@
 # TESTLY PROJECT HANDBOOK
-Last verified: 2026-12-14 22:12 UTC / 2026-12-15 00:12 Egypt time
+Last verified: 2026-12-14 22:26 UTC / 2026-12-15 00:26 Egypt time
 
 This is the canonical handoff note for continuing the Testly project across ChatGPT conversations. Start a new conversation with: "Continue the Testly project using TESTLY_PROJECT_HANDBOOK.md and the latest GitHub main branch."
 
 ## Product
 - Name: Testly
 - Arabic-first RTL electronic examination platform for students and teachers in Egypt.
-- Visual identity: deep midnight navy, electric blue/cyan, violet accents, golden-yellow details.
+- Current homepage palette: warm ivory background with teal/green primary accents and coral highlights. The blue brain-chip icon remains the current mark.
 - Current logo: blue brain with golden microchip/circuit traces. Asset: public/testly-icon.svg.
 - Temporary class-stage emojis remain until the user supplies the final class icon assets.
 
@@ -18,16 +18,17 @@ This is the canonical handoff note for continuing the Testly project across Chat
 - robots: https://testly-online-exams.vercel.app/robots.txt
 - sitemap: https://testly-online-exams.vercel.app/sitemap.xml
 - Vercel project: testly-online-exams (Vite, Node 22, Hobby/free).
-- Latest verified production deployment: dpl_42ULLfx3CvZFkqkqXHThAjr95jeD, READY, production target, alias testly-online-exams.vercel.app. It includes the role-specific full-screen authentication flow, explicit admin sign-in route, interactive sample question, and mobile-first auth styling.
-- Production verification on 2026-12-15 00:12 Egypt time: PASS at desktop 1512×850 and mobile 390×844. Header brain-chip icon and white TESTLY wordmark only; no dot/tagline. Homepage has exactly two primary buttons (student/teacher), interactive answer selection changes state, mobile has no horizontal overflow and tappable controls (352×56/58 px CTAs), /teacher displays exactly «تسجيل دخول المعلم», /control-room displays exactly «تسجيل دخول مدير المنصة». No console/runtime errors observed on these three routes. Robots.txt and sitemap.xml previously verified HTTP 200.
-- Important deployment caveat: Vercel Git integration is NOT yet connected. A Browser Use session reached Vercel login and expired. Production was deployed using the Vercel deployment API with a source snapshot of files from GitHub main. Do not claim automatic GitHub-to-Vercel deploys until integration is connected and verified.
+- Latest verified production deployment: dpl_Bxo7N3roD5rx5gh991bubVr9Ghbv, READY, production target, alias testly-online-exams.vercel.app, source GitHub main commit e2e51cae97962e609c29c77f74597173596d3009.
+- Vercel Git integration is now connected to gabero5456-create/testly-online-exams- on main. Automatic deployments from GitHub pushes are active and verified by this production deployment.
+- Production homepage QA on 2026-12-15 00:26 Egypt time: PASS at desktop 1512×850 and mobile 390×844. The homepage scrolls vertically through the school stages, grade selector, subjects, demo exams, how-it-works, final CTA, and footer. Warm ivory/teal/coral palette verified; 12 grade chips and 17 subject catalog cards visible; changing grade updates the subject list. Both student/teacher sign-in buttons remain present. Mobile has no horizontal overflow (390px scrollWidth/clientWidth); no console/runtime errors observed. Full public homepage QA report: outputs/testly-homepage-qa.html in Browser Use context (not a public site asset).
+- The prior authenticated-role public checks remain valid: /teacher shows «تسجيل دخول المعلم» and /control-room shows «تسجيل دخول مدير المنصة» while logged out. No credentials were entered or forms submitted during QA. Robots.txt and sitemap.xml were previously verified HTTP 200.
 
 ## Source repository
 - GitHub: https://github.com/gabero5456-create/testly-online-exams-
 - Default branch: main
 - Stack: React + Vite + TypeScript + Supabase.
 - GitHub Actions workflow: .github/workflows/build.yml; runs dependency install, npm audit --audit-level=high, and npm run build.
-- GitHub Actions run 120 succeeded for the latest code commit 97a07d59c2a2fd229cea09fb8c1493696cba2d08: npm install, npm audit --audit-level=high (0 high/critical vulnerabilities), TypeScript check, and Vite production build. Vercel deployment dpl_42ULLfx3CvZFkqkqXHThAjr95jeD also built successfully.
+- GitHub Actions run 125 succeeded for latest code commit e2e51cae97962e609c29c77f74597173596d3009: npm install, npm audit --audit-level=high (no high/critical vulnerabilities), TypeScript check, and Vite production build. Vercel deployment dpl_Bxo7N3roD5rx5gh991bubVr9Ghbv also built successfully.
 - Keep secrets out of the repository. Browser app uses Supabase publishable key only.
 
 ## Supabase
@@ -45,7 +46,7 @@ This is the canonical handoff note for continuing the Testly project across Chat
 ## Implemented product features
 - Arabic RTL homepage and responsive layout.
 - Grade groups: primary 1–6, preparatory 1–3, secondary 1–3.
-- 19 subjects and class/track-specific subject mapping.
+- Class/track-specific subject mapping for the complete school catalog; public homepage displays 17 unique subject cards drawn from the existing grade mapping.
 - Student signup flow asks grade and language track for primary/preparatory, or track for secondary, then profile credentials.
 - Teacher signup/login creates an approval request; teacher privileges require admin approval.
 - Teacher direct route /teacher now maps to SPA and requires authenticated, approved teacher role.
@@ -70,7 +71,9 @@ This is the canonical handoff note for continuing the Testly project across Chat
 - Language track: arithmetic becomes Math and science becomes Science for primary/preparatory language tracks.
 
 ## Latest release UI changes (2026-12-15)
-- Homepage stays intentionally minimal: dark header with brain-chip icon + white TESTLY wordmark only, animated visual, and exactly two primary buttons (student and teacher). No extra homepage navigation, statistics, class/catalog sections, or footer.
+- Homepage is now a full, vertically scrollable landing page with warm ivory/teal/coral colors, desktop navigation anchors, animated hero visual, and exactly two primary sign-in buttons (student and teacher).
+- Public learning catalog shows primary (6 grades), preparatory (3), and secondary (3) stages, with 12 selectable grade chips. Selecting a grade updates the visible grade-specific subject list without requiring login.
+- Public subject catalog shows 17 unique subject cards. Three demo exam cards, a three-step explanation, final sign-up CTA, and footer are also visible. Demo exams are sample content only; their launch is gated by student sign-in.
 - The sample question card is now interactive: selecting an answer changes the selected state. It is a UI preview, not a real graded question.
 - Student and teacher sign-in/registration now use a focused full-screen authentication page. The role label remains visible across signup steps: «التسجيل كطالب» or «التسجيل كمعلم».
 - The /control-room route sets accountType=admin and shows «تسجيل دخول مدير المنصة»; it hides student/teacher signup tabs. Existing users sign in, then the authorized first-admin bootstrap claim flow is shown if their profile is not yet admin. Admin role checks remain enforced.
@@ -94,13 +97,12 @@ This is the canonical handoff note for continuing the Testly project across Chat
 - User requests cross-chat continuity: use this handbook and the latest repository state at the beginning of any future Testly conversation.
 
 ## Current outstanding tasks
-1. Connect the existing Vercel project (do not create a duplicate) to GitHub repo main. The production deployment was successfully created from a GitHub main source snapshot, but Vercel team context still reports linkedProjects=[] and originConnections=[]; automatic push deployments are NOT yet connected. A Browser Use dashboard attempt is pending/blocked at Vercel account authorization. User may need to sign in/approve GitHub access personally.
-2. Google Search Console could not be inspected because the browser was not signed into Google. The owner must sign in personally, verify the URL-prefix property https://testly-online-exams.vercel.app/, then submit https://testly-online-exams.vercel.app/sitemap.xml. Do not claim indexing; sitemap and robots.txt are publicly accessible (HTTP 200).
-3. Re-run Supabase security advisor; report any unresolved warnings accurately.
-4. Test authenticated student, teacher, and admin flows only when the owner creates/verifies an account; never ask for password or OTP.
-5. User must create Testly account and verify email, then claim first admin at /control-room with the one-time token already delivered privately.
-6. Add final official grade icons when user sends them; current brain-chip mark is the temporary icon until the user supplies their final asset.
-7. Add deeper course-to-lesson-to-practice workflow only when there is approved lesson content and data model; do not copy any teacher platform's paid or copyrighted content.
+1. Google Search Console: the owner should sign in personally, verify the URL-prefix property https://testly-online-exams.vercel.app/, then submit https://testly-online-exams.vercel.app/sitemap.xml. Do not claim indexing; sitemap and robots.txt are publicly accessible (HTTP 200).
+2. Re-run Supabase security advisor; report any unresolved warnings accurately.
+3. Test authenticated student, teacher, and admin flows only when the owner creates/verifies an account; never ask for password or OTP.
+4. User must create Testly account and verify email, then claim first admin at /control-room with the one-time token already delivered privately.
+5. Add final official grade icons when user sends them; current brain-chip mark is the temporary icon until the user supplies their final asset.
+6. Add deeper course-to-lesson-to-practice workflow only when there is approved lesson content and data model; do not copy any teacher platform's paid or copyrighted content.
 
 ## Operational rules for future agents
 - Always read this handbook and inspect latest GitHub main branch before editing.
