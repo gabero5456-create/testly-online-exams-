@@ -266,16 +266,45 @@ export default function App() {
   };
   const logout=async()=>{if(supabase&&user){await supabase.from("student_presence").delete().eq("user_id",user.id);await supabase.auth.signOut();}setUser(null);setStudentAttempts([]);setAttemptCount(0);setView("home");};
   const authenticate=async()=>{
-    if(!supabase){setNotice("الاتصال بقاعدة البيانات غير مكتمل حاليًا.");return;}
+    const client=supabase;
+    if(!client){setNotice("الاتصال بقاعدة البيانات غير مكتمل حاليًا.");return;}
     setBusy(true);setNotice("");
     const response=authMode==="signup"
-      ? await supabase.auth.signUp({email,password,options:{data:{display_name:displayName,account_type:accountType,grade:accountType==="student"?selectedGrade:"",track:accountType==="student"?selectedTrack:""}}})
-      : await supabase.auth.signInWithPassword({email,password});
+      ? await client.auth.signUp({email,password,options:{data:{display_name:displayName,account_type:accountType,grade:accountType==="student"?selectedGrade:"",track:accountType==="student"?selectedTrack:""}}})
+      : await client.auth.signInWithPassword({email,password});
     setBusy(false);
     if(response.error){setNotice(response.error.message==="Invalid login credentials"?"البريد الإلكتروني أو كلمة المرور غير صحيحة.":response.error.message);return;}
-    setUser(response.data.session?response.data.user:null);
-    if(authMode==="signup"&&!response.data.session)setNotice("تم إنشاء الحساب. راجع بريدك لتأكيد التسجيل ثم سجّل الدخول.");
-    else {setAuthOpen(false);if(supabase&&response.data.user){const {data:prof}=await supabase.from("profiles").select("display_name,role,grade,track").eq("id",response.data.user.id).maybeSingle();if(prof){setProfileName(prof.display_name||"");setAdminMode(prof.role==="admin");setTeacherMode(prof.role==="teacher");setSelectedGrade(prof.grade||selectedGrade);setSelectedTrack(prof.track||"");if(!prof.grade&&selectedGrade&&accountType==="student")void supabase.from("profiles").update({grade:selectedGrade,track:selectedTrack||null}).eq("id",response.data.user.id);if(window.location.pathname==="/control-room"){if(prof.role==="admin")setView("admin");else{setView("admin");setNotice("أدخل رمز التفعيل الخاص بك لإعداد مدير المنصة.");}}}const {data:req}=await supabase.from("teacher_requests").select("id,status").eq("user_id",response.data.user.id).maybeSingle();setTeacherRequest(req||null);}setNotice(accountType==="teacher"?"تم إنشاء حسابك، وطلب المعلم قيد مراجعة الإدارة.":"أهلًا بيك في Testly!");if(window.location.pathname==="/control-room"&&response.data.user){const {data:roleRow}=await supabase.from("profiles").select("role").eq("id",response.data.user.id).maybeSingle();if(roleRow?.role==="admin"){setAuthOpen(false);setView("admin");}else{setAuthOpen(false);setView("admin");setNotice("أدخل رمز التفعيل الخاص بك لإعداد مدير المنصة.");}}else{nav(prof?.role==="teacher"?"teacher":"dashboard");}}
+    const authUser=response.data.user;
+    setUser(response.data.session?authUser:null);
+    if(authMode==="signup"&&!response.data.session){
+      setNotice("تم إنشاء الحساب. راجع بريدك لتأكيد التسجيل ثم سجّل الدخول.");
+      return;
+    }
+    setAuthOpen(false);
+    let profileRole:string|null=null;
+    if(authUser){
+      const {data:profile}=await client.from("profiles").select("display_name,role,grade,track").eq("id",authUser.id).maybeSingle();
+      if(profile){
+        profileRole=profile.role;
+        setProfileName(profile.display_name||"");
+        setAdminMode(profile.role==="admin");
+        setTeacherMode(profile.role==="teacher");
+        setSelectedGrade(profile.grade||selectedGrade);
+        setSelectedTrack(profile.track||"");
+        if(!profile.grade&&selectedGrade&&accountType==="student"){
+          void client.from("profiles").update({grade:selectedGrade,track:selectedTrack||null}).eq("id",authUser.id);
+        }
+      }
+      const {data:request}=await client.from("teacher_requests").select("id,status").eq("user_id",authUser.id).maybeSingle();
+      setTeacherRequest(request||null);
+    }
+    if(window.location.pathname==="/control-room"){
+      if(profileRole==="admin"){setView("admin");setNotice("أهلاً بيك في لوحة إدارة Testly.");}
+      else{setView("admin");setNotice("أدخل رمز التفعيل الخاص بك لإعداد مدير المنصة.");}
+    }else{
+      if(profileRole==="teacher")nav("teacher");else nav("dashboard");
+      setNotice(accountType==="teacher"?"تم إنشاء حسابك، وطلب المعلم قيد مراجعة الإدارة.":"أهلًا بيك في Testly!");
+    }
   };
 
   const chooseGrade=async(grade:string)=>{
