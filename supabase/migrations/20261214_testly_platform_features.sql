@@ -129,7 +129,7 @@ for select to authenticated using (
 
 -- Protect profile roles and system-managed attempt scores from client-side updates.
 revoke insert, update on public.profiles from anon, authenticated;
-grant update (display_name,avatar_url,grade,track,account_status) on public.profiles to authenticated;
+grant update (display_name,avatar_url,grade,track) on public.profiles to authenticated;
 
 revoke insert, update, delete on public.exam_attempts from authenticated;
 grant select on public.exam_attempts to authenticated;
@@ -248,6 +248,7 @@ insert into public.subjects(name,slug,description,color,is_active) values
 ('الماث','math-en','Math','indigo',true),
 ('الإحصاء','statistics','الإحصاء','orange',true)
 on conflict (slug) do update set name=excluded.name,is_active=true;
+update public.subjects set is_active=false where slug='math' and id <> (select id from public.subjects where slug='mathematics' limit 1);
 
 revoke all on public.platform_error_logs from anon,authenticated;
 grant insert (user_id,message,stack,page) on public.platform_error_logs to authenticated;
