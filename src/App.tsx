@@ -298,9 +298,10 @@ export default function App() {
       const [p,t,u,a]=await Promise.all([
         supabase.from("student_presence").select("user_id,last_seen_at,page").gte("last_seen_at",new Date(Date.now()-90000).toISOString()).order("last_seen_at",{ascending:false}),
         supabase.from("teacher_requests").select("id,user_id,display_name,email,requested_at,status").order("requested_at",{ascending:false}),
-        supabase.from("profiles").select("id,display_name,role,grade,track,created_at").order("created_at",{ascending:false}).limit(200)
+        supabase.from("profiles").select("id,display_name,role,grade,track,created_at").order("created_at",{ascending:false}).limit(200),
+        supabase.from("exam_attempts").select("*").order("created_at",{ascending:false}).limit(100)
       ]);
-      if(p.data)setOnlineStudents(p.data);if(t.data)setTeacherRequests(t.data);if(u.data)setAdminUsers(u.data);
+      if(p.data)setOnlineStudents(p.data);if(t.data)setTeacherRequests(t.data);if(u.data)setAdminUsers(u.data);if(a.data)setAdminAttempts(a.data);
     };
     void refresh();const timer=window.setInterval(()=>void refresh(),20000);
     return ()=>window.clearInterval(timer);
