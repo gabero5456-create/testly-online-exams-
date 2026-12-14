@@ -1,5 +1,5 @@
 # TESTLY PROJECT HANDBOOK
-Last verified: 2026-12-14 (Egypt time)
+Last verified: 2026-12-14 21:43 UTC (Egypt time)
 
 This is the canonical handoff note for continuing the Testly project across ChatGPT conversations. Start a new conversation with: "Continue the Testly project using TESTLY_PROJECT_HANDBOOK.md and the latest GitHub main branch."
 
@@ -19,7 +19,7 @@ This is the canonical handoff note for continuing the Testly project across Chat
 - sitemap: https://testly-online-exams.vercel.app/sitemap.xml
 - Vercel project: testly-online-exams (Vite, Node 22, Hobby/free).
 - Latest verified production deployment: dpl_BXUnigN6PK9eFspR4xbm2e5DfL59, READY, production target, alias testly-online-exams.vercel.app.
-- Production URL verification on 2026-12-14: homepage HTTP 200; /teacher HTTP 200 and displays a sign-in gate; robots.txt, sitemap.xml, and icon all HTTP 200.
+- Production URL verification on 2026-12-14 21:42 UTC: homepage visually loads; blue-brain/gold-chip icon appears in header and sign-in modal; white TESTLY wordmark appears on dark navy; /teacher and /control-room show authentication gates without exposing private content; robots.txt, sitemap.xml, and icon are available; no browser runtime/console errors were observed during this read-only check.
 - Important deployment caveat: Vercel Git integration is NOT yet connected. A Browser Use session reached Vercel login and expired. Production was deployed using the Vercel deployment API with a source snapshot of files from GitHub main. Do not claim automatic GitHub-to-Vercel deploys until integration is connected and verified.
 
 ## Source repository
@@ -27,7 +27,7 @@ This is the canonical handoff note for continuing the Testly project across Chat
 - Default branch: main
 - Stack: React + Vite + TypeScript + Supabase.
 - GitHub Actions workflow: .github/workflows/build.yml; runs dependency install, npm audit --audit-level=high, and npm run build.
-- CI was green before current brand changes; re-check the latest main commit after logo changes before further deployment.
+- GitHub Actions run 98 succeeded on commit d4a6fd8a2c54f0bfdae8aedb0782d94cd89af235, which includes the latest app/logo CSS changes; npm install, audit and Vite TypeScript build were also successful in the latest Vercel deployment.
 - Keep secrets out of the repository. Browser app uses Supabase publishable key only.
 
 ## Supabase
