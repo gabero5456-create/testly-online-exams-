@@ -53,3 +53,29 @@ end;
 $$;
 revoke all on function public.admin_list_users() from public,anon;
 grant execute on function public.admin_list_users() to authenticated;
+
+create or replace function public.request_teacher_access()
+returns text language plpgsql security definer set search_path = ''
+as $$
+declare
+  v_user uuid := (select auth.uid());
+  v_name text;
+  v_email text;
+  v_role text;
+  v_status text;
+begin
+  if v_user is null then raise exception 'Authentication required'; end if;
+  select role,display_name into v_role,v_name from public.profiles where id=v_user;
+  if v_role in ('admin','teacher') then return coalesce(v_role,''); end if;
+  select email into v_email from auth.users where id=v_user;
+  insert into public.teacher_requests(user_id,display_name,email)
+  values(v_user,coalesce(v_name,''),coalesce(v_email,''))
+  on conflict(user_id) do update
+    set status='pending',requested_at=now(),reviewed_at=null,reviewed_by=null
+    where public.teacher_requests.status='rejected';
+  select status into v_status from public.teacher_requests where user_id=v_user;
+  return coalesce(v_status,'pending');
+end;
+$$;
+revoke all on function public.request_teacher_access() from public,anon;
+grant execute on function public.request_teacher_access() to authenticated;
