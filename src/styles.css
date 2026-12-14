@@ -358,3 +358,42 @@ body{background:#f7f9ff;color:#18284b}
 @media(prefers-reduced-motion:reduce){
  .home-glow,.visual-orbit,.visual-card,.visual-chip,.visual-float{animation:none!important}
 }
+
+
+/* Visual audit follow-up: wordmark visibility, mobile navigation, readable copy */
+.topbar{background:#fff;border-bottom-color:#dfe7f4}
+.brand>span:last-child{color:#1d3768!important;background:transparent!important;padding:0!important;box-shadow:none!important;text-shadow:none}
+.brand-mark{background:#0e1e49;border-color:#315eea55}
+.nav-links button{color:#405575;font-weight:800}
+.home-section-heading p,.home-stage-head small,.home-grade-chip,.home-subject-card small,.home-exam-card p,.home-exam-meta,.home-demo-note,.home-how-grid p{color:#52627d}
+.home-grade-chip{border-color:#d8e2f1}
+.home-grade-chip span{color:#285bd0}
+.home-exam-meta{border-top-color:#e1e8f4}
+.home-how-grid article>span{color:#9eafd0}
+.auth-note{color:#66748f}
+.auth-modal>p{color:#5d6c86}
+.footer-main>p{color:#d5def0}
+.footer-bottom{color:#c0cbe0}
+@media(max-width:650px){
+ .topbar{height:auto;min-height:70px}
+ .nav-wrap{width:100%;padding:9px 14px 7px;display:flex;flex-wrap:wrap;gap:0}
+ .brand{min-height:42px}
+ .brand>span:last-child{font-size:19px}
+ .nav-links{display:flex!important;position:static!important;order:3;flex:0 0 100%;width:100%;max-width:100%;margin:4px 0 0;padding:7px 0 2px;overflow-x:auto;overflow-y:hidden;white-space:nowrap;flex-direction:row;align-items:center;gap:18px;background:transparent;border:0;border-top:1px solid #e8edf6;box-shadow:none;scrollbar-width:none}
+ .nav-links::-webkit-scrollbar{display:none}
+ .nav-links button{flex:0 0 auto;white-space:nowrap;font-size:11px;padding:7px 2px;color:#405575}
+ .nav-actions{margin-right:auto}
+ .minimal-home{min-height:calc(100svh - 104px)}
+ .home-subject-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .home-subject-card:last-child:nth-child(odd){grid-column:1/-1;width:min(100%,240px);justify-self:center}
+}
+@media(min-width:651px){
+ .home-subject-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .home-subject-card:last-child:nth-child(4n + 1){grid-column:2 / span 2}
+}
+@media(max-width:380px){
+ .nav-wrap{padding-inline:11px}
+ .nav-links{gap:14px}
+ .nav-links button{font-size:10px}
+ .brand>span:last-child{font-size:17px}
+}
