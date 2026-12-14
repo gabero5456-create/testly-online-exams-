@@ -80,3 +80,19 @@
 .dashboard-wisdom{margin:28px 0 12px;padding:20px 24px;border-radius:17px;background:linear-gradient(115deg,#171d43,#34316d 70%,#51458c);color:#fff;box-shadow:0 12px 30px #25204c18}
 .dashboard-wisdom .eyebrow{color:#c4c0ff}.dashboard-wisdom p{font-size:16px;font-weight:800;line-height:1.9;margin:8px 0 0;color:#fff}
 @media(max-width:650px){.dashboard-wisdom{padding:17px}.dashboard-wisdom p{font-size:14px}}
+
+
+/* Role-aware, full-screen authentication experience */
+.auth-page-backdrop{padding:0;background:radial-gradient(ellipse at 75% 15%,#1d3974 0,#101b3d 46%,#080f27 100%);backdrop-filter:none;overflow-y:auto}
+.auth-page-backdrop:before,.auth-page-backdrop:after{content:"";position:fixed;border:1px solid #78a7ff22;border-radius:50%;pointer-events:none}
+.auth-page-backdrop:before{width:560px;height:560px;top:-360px;right:-150px;box-shadow:0 0 0 55px #4e8dff08,0 0 0 110px #4e8dff06}
+.auth-page-backdrop:after{width:430px;height:430px;bottom:-300px;left:-120px;box-shadow:0 0 0 45px #4e8dff08}
+.auth-modal-page{z-index:1;width:min(470px,calc(100% - 32px));max-height:calc(100svh - 36px);overflow-y:auto;border:1px solid #ffffff9c;border-radius:26px;padding:34px;box-shadow:0 32px 100px #02071988;animation:auth-enter .35s ease-out}
+.auth-modal-page .auth-mark{width:64px;height:64px}
+.auth-modal-page .eyebrow{font-size:11px;letter-spacing:.3px}
+.auth-modal-page h2{font-size:25px;line-height:1.5}
+.auth-modal-page>p{font-size:13px;line-height:1.9}
+.auth-role-label{margin:0 0 18px;padding:12px 14px;border:1px solid #dce5ff;border-radius:12px;background:#f2f5ff;color:#4b55ad;font-size:12px;font-weight:900;text-align:center}
+@keyframes auth-enter{from{opacity:0;transform:translateY(16px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:600px){.auth-page-backdrop{align-items:stretch}.auth-modal-page{width:100%;max-height:none;min-height:100svh;border:0;border-radius:0;padding:calc(28px + env(safe-area-inset-top)) 23px calc(26px + env(safe-area-inset-bottom));display:flex;flex-direction:column;justify-content:center}.auth-modal-page .modal-close{top:calc(17px + env(safe-area-inset-top));left:17px}.auth-modal-page .auth-mark{width:58px;height:58px;margin-bottom:15px}.auth-modal-page h2{font-size:23px}.auth-modal-page label{font-size:12px}.auth-modal-page label input,.auth-modal-page label select{font-size:16px;padding:14px}.auth-modal-page .btn{min-height:50px;font-size:14px}}
+@media(prefers-reduced-motion:reduce){.auth-modal-page{animation:none}}
