@@ -1,35 +1,54 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
-<title id="title">Testly</title><desc id="desc">Testly educational quiz platform icon</desc>
+<title id="title">Testly Brain Chip</title><desc id="desc">An electric blue brain with golden microchip pins and blue circuit traces.</desc>
 <defs>
- <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#071a43"/><stop offset=".55" stop-color="#123f9e"/><stop offset="1" stop-color="#40117a"/></linearGradient>
- <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#20d9ee"/><stop offset=".5" stop-color="#7664ff"/><stop offset="1" stop-color="#ed55db"/></linearGradient>
- <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff17a"/><stop offset=".45" stop-color="#ffc928"/><stop offset="1" stop-color="#f28a13"/></linearGradient>
- <linearGradient id="paper" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#dce8ff"/></linearGradient>
- <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="12" stdDeviation="12" flood-color="#02091f" flood-opacity=".5"/></filter>
+ <linearGradient id="brain" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8AF7FF"/><stop offset=".32" stop-color="#1CA8FF"/><stop offset=".72" stop-color="#1459E8"/><stop offset="1" stop-color="#092B91"/></linearGradient>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FFF6A3"/><stop offset=".4" stop-color="#FFD43B"/><stop offset="1" stop-color="#F59A00"/></linearGradient>
+ <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#21E3FF"/><stop offset="1" stop-color="#1763FF"/></linearGradient>
+ <radialGradient id="bg"><stop stop-color="#102D78"/><stop offset="1" stop-color="#050D2B"/></radialGradient>
+ <filter id="glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="9" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <filter id="soft" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#020719" flood-opacity=".65"/></filter>
 </defs>
-<rect x="14" y="14" width="484" height="484" rx="112" fill="url(#bg)" stroke="url(#edge)" stroke-width="12"/>
-<circle cx="256" cy="248" r="190" fill="#2878ff" opacity=".12"/>
-<g filter="url(#shadow)">
- <path d="M119 125q0-24 24-24h174q24 0 24 24v259q0 24-24 24H143q-24 0-24-24z" fill="#1749a8" stroke="#52caff" stroke-width="10"/>
- <path d="M140 142q0-17 17-17h146q17 0 17 17v218q0 17-17 17H157q-17 0-17-17z" fill="url(#paper)"/>
- <rect x="164" y="174" width="37" height="37" rx="11" fill="#eaf0ff" stroke="#7896ef" stroke-width="7"/>
- <path d="m171 192 11 11 22-25" fill="none" stroke="#1767e8" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
- <path d="M222 188h66" stroke="#8ca7e8" stroke-width="13" stroke-linecap="round"/>
- <rect x="164" y="242" width="37" height="37" rx="11" fill="#eaf0ff" stroke="#7896ef" stroke-width="7"/>
- <path d="M222 260h66" stroke="#8ca7e8" stroke-width="13" stroke-linecap="round"/>
- <rect x="164" y="310" width="37" height="37" rx="11" fill="#eaf0ff" stroke="#7896ef" stroke-width="7"/>
- <path d="M222 328h52" stroke="#8ca7e8" stroke-width="13" stroke-linecap="round"/>
- <path d="m103 124 102-64 111 18-99 71z" fill="#071b4d" stroke="#6ea9ff" stroke-width="9" stroke-linejoin="round"/>
- <path d="m205 61 111 17-8 30-105-16z" fill="#0c2b71"/>
- <path d="M308 77v42q0 22 17 22t17-22V83" fill="none" stroke="url(#gold)" stroke-width="13" stroke-linecap="round"/>
- <path d="M325 141q-2 18-16 29 18 14 34 0-14-12-18-29" fill="url(#gold)"/>
- <circle cx="355" cy="292" r="78" fill="#0b2a69" stroke="#43b9ff" stroke-width="11"/>
- <circle cx="355" cy="292" r="62" fill="url(#paper)" stroke="#668df4" stroke-width="7"/>
- <path d="M355 246v13m0 66v13m-46-46h-13m105 0h-13m-66-33 9 9m48 48 9 9m0-66-9 9m-48 48-9 9" stroke="#2858bd" stroke-width="7" stroke-linecap="round"/>
- <path d="m355 292 28-35" stroke="#f4a51e" stroke-width="12" stroke-linecap="round"/>
- <circle cx="355" cy="292" r="9" fill="#f3a41d"/>
+<rect width="512" height="512" rx="112" fill="url(#bg)"/>
+<circle cx="256" cy="248" r="205" fill="none" stroke="#1269FF" stroke-width="2" opacity=".22"/>
+<g fill="none" stroke="url(#blue)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)">
+ <path d="M142 174H82V130H48"/><circle cx="43" cy="130" r="9" fill="#19BFFF" stroke="none"/>
+ <path d="M130 229H69V276H36"/><circle cx="32" cy="276" r="9" fill="#19BFFF" stroke="none"/>
+ <path d="M148 320H88V370H47"/><circle cx="42" cy="370" r="9" fill="#19BFFF" stroke="none"/>
+ <path d="M370 174h60v-44h34"/><circle cx="469" cy="130" r="9" fill="#19BFFF" stroke="none"/>
+ <path d="M382 229h61v47h34"/><circle cx="481" cy="276" r="9" fill="#19BFFF" stroke="none"/>
+ <path d="M364 320h60v50h40"/><circle cx="470" cy="370" r="9" fill="#19BFFF" stroke="none"/>
 </g>
-<path d="M72 341q88 100 204 81 93-15 145-92" fill="none" stroke="url(#gold)" stroke-width="18" stroke-linecap="round"/>
-<path d="m412 329 13-7-2 16" fill="none" stroke="#ffe26a" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-<g fill="#fff2a1"><path d="m83 204 8 19 19 8-19 8-8 19-8-19-19-8 19-8z"/><path d="m427 186 6 14 14 6-14 6-6 14-6-14-14-6 14-6z"/></g>
+<g filter="url(#soft)">
+ <!-- golden chip body and upward pins -->
+ <rect x="174" y="86" width="164" height="172" rx="32" fill="#12275D" stroke="url(#gold)" stroke-width="13"/>
+ <rect x="192" y="104" width="128" height="136" rx="20" fill="#0B1C4C" stroke="#F7B82C" stroke-width="5"/>
+ <g fill="none" stroke="url(#gold)" stroke-width="12" stroke-linecap="round" filter="url(#glow)">
+  <path d="M204 90V57h-26V31"/><path d="M256 84V43"/><path d="M308 90V57h26V31"/>
+  <path d="M177 130h-33V105h-20"/><path d="M177 183h-40v24h-16"/>
+  <path d="M335 130h33v-25h20"/><path d="M335 183h40v24h16"/>
+ </g>
+ <g fill="#FFD94D" stroke="#FFF0A1" stroke-width="4">
+  <circle cx="178" cy="30" r="8"/><circle cx="256" cy="39" r="8"/><circle cx="334" cy="30" r="8"/>
+  <circle cx="119" cy="105" r="7"/><circle cx="119" cy="207" r="7"/><circle cx="393" cy="105" r="7"/><circle cx="393" cy="207" r="7"/>
+ </g>
+ <!-- brain lobes, blue lower and upper -->
+ <path d="M255 146c-14-26-52-28-67-4-27-4-47 20-39 46-22 20-15 55 10 66-3 27 21 47 46 40 14 21 43 23 60 5V153z" fill="url(#brain)" stroke="#62EFFF" stroke-width="8"/>
+ <path d="M257 146c14-26 52-28 67-4 27-4 47 20 39 46 22 20 15 55-10 66 3 27-21 47-46 40-14 21-43 23-60 5V153z" fill="url(#brain)" stroke="#62EFFF" stroke-width="8"/>
+ <path d="M256 146v154" stroke="#B6FAFF" stroke-width="6" stroke-linecap="round" opacity=".8"/>
+ <!-- neural folds -->
+ <g fill="none" stroke="#B5F8FF" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M220 159c-20-10-37 10-24 26 12 13 30 4 29 20-1 13-19 13-25 3"/>
+  <path d="M209 214c-19-9-33 10-21 25 9 11 25 7 28 20 3 11-9 18-21 13"/>
+  <path d="M238 262c-15-10-31 1-27 17 4 13 17 15 26 8"/>
+  <path d="M292 159c20-10 37 10 24 26-12 13-30 4-29 20 1 13 19 13 25 3"/>
+  <path d="M303 214c19-9 33 10 21 25-9 11-25 7-28 20-3 11 9 18 21 13"/>
+  <path d="M274 262c15-10 31 1 27 17-4 13-17 15-26 8"/>
+ </g>
+ <!-- blue lower circuit base -->
+ <path d="M188 307q68 37 136 0" fill="none" stroke="url(#blue)" stroke-width="17" stroke-linecap="round" filter="url(#glow)"/>
+ <path d="M208 330v27m48-18v35m48-44v27" stroke="url(#gold)" stroke-width="10" stroke-linecap="round" filter="url(#glow)"/>
+ <g fill="#FFD34A"><circle cx="208" cy="360" r="8"/><circle cx="256" cy="380" r="8"/><circle cx="304" cy="360" r="8"/></g>
+</g>
+<path d="M96 414q160 74 320 0" fill="none" stroke="#137EFF" stroke-width="5" opacity=".65"/>
+<path d="M132 438q124 44 248 0" fill="none" stroke="#18D7FF" stroke-width="3" opacity=".7"/>
 </svg>
