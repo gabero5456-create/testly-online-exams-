@@ -154,6 +154,7 @@ export default function App() {
   const [adminUsers,setAdminUsers]=useState<any[]>([]);
   const [adminAttempts,setAdminAttempts]=useState<any[]>([]);
   const [adminBootstrapToken,setAdminBootstrapToken]=useState("");
+  const [adminErrors,setAdminErrors]=useState<any[]>([]);
 
   useEffect(()=>{
     const checkForUpdate=async()=>{
@@ -290,6 +291,20 @@ export default function App() {
   const startAccount=(type:"student"|"teacher")=>{
     setAccountType(type);setAuthMode("signup");setAuthOpen(true);setNotice(type==="teacher"?"أنشئ حساب معلم، وسيصل طلبك للإدارة للمراجعة.":"أنشئ حساب طالب وابدأ رحلتك التعليمية.");
   };
+  useEffect(()=>{
+    if(!supabase||!user)return;
+    const report=(message:string,stack?:string)=>{
+      void supabase.from("platform_error_logs").insert({user_id:user.id,message:message.slice(0,1000),stack:stack?.slice(0,3000)||null,page:window.location.pathname});
+    };
+    const onError=(event:ErrorEvent)=>report(event.message,event.error?.stack);
+    const onRejection=(event:PromiseRejectionEvent)=>{
+      const reason=event.reason as {message?:string;stack?:string}|undefined;
+      report(reason?.message||String(event.reason),reason?.stack);
+    };
+    window.addEventListener("error",onError);
+    window.addEventListener("unhandledrejection",onRejection);
+    return ()=>{window.removeEventListener("error",onError);window.removeEventListener("unhandledrejection",onRejection);};
+  },[user]);
   useEffect(()=>{
     if(!supabase||!user)return;
     const beat=()=>{void supabase.from("student_presence").upsert({user_id:user.id,last_seen_at:new Date().toISOString(),page:view},{onConflict:"user_id"});};
