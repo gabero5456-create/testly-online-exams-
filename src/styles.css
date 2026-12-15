@@ -397,3 +397,45 @@ body{background:#f7f9ff;color:#18284b}
  .nav-links button{font-size:10px}
  .brand>span:last-child{font-size:17px}
 }
+
+/* Subject artwork, student progress and admin import tools */
+.subject-icon-image{width:100%;height:100%;object-fit:contain;display:block;border-radius:inherit}
+.subject-icon-fallback{display:grid;place-items:center;width:100%;height:100%;font-size:22px}
+.home-subject-pill .subject-icon-image{width:28px;height:28px;object-fit:contain;border-radius:7px;flex:0 0 28px}
+.home-subject-card .subject-icon-image{width:100%;height:100%;object-fit:contain;border-radius:10px}
+.home-subject-icon{overflow:hidden;padding:3px}
+.student-subject-card>img,.student-subject-card>.subject-icon-fallback{width:54px;height:54px;object-fit:contain;border-radius:13px;overflow:hidden}
+.home-exam-icon .subject-icon-image,.exam-card-icon .subject-icon-image{width:100%;height:100%;object-fit:contain;border-radius:inherit;padding:2px}
+.home-greeting{width:min(1160px,calc(100% - 48px));margin:22px auto 0;padding:14px 18px;display:flex;align-items:center;gap:13px;background:#fff;border:1px solid #dfe8f7;border-radius:17px;box-shadow:0 8px 22px #24477c09}
+.home-greeting-mark{width:45px;height:45px;flex:0 0 45px;border-radius:13px;overflow:hidden;background:#14234a}
+.home-greeting-mark img{width:100%;height:100%;object-fit:cover}
+.home-greeting b{font-size:15px;color:#20365f}.home-greeting p{font-size:11px;color:#65758f;margin:3px 0 0;line-height:1.7}
+.student-progress-stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+.student-exam-columns{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin:25px 0}
+.student-exam-column{min-width:0;background:#f8faff;border:1px solid #e1e9f6;border-radius:16px;padding:17px}
+.student-exam-status-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid #e7edf7;min-width:0}
+.student-exam-status-row>.subject-icon-image,.student-exam-status-row>.subject-icon-fallback{width:40px;height:40px;flex:0 0 40px;border-radius:10px;overflow:hidden;background:#fff;padding:2px}
+.student-exam-status-row>div{flex:1;min-width:0}
+.student-exam-status-row b,.student-exam-status-row small{display:block;overflow-wrap:anywhere}
+.student-exam-status-row b{font-size:11px;color:#273b61}.student-exam-status-row small{font-size:9px;color:#6b7b96;margin-top:3px}
+.student-exam-status-row.completed{background:#edf5ff;border-radius:10px;padding:9px;margin:5px 0;border:1px solid #cfe0fb}
+.exam-complete-pill{display:inline-flex!important;align-items:center;background:#dcecff;color:#1f61c7!important;border:1px solid #b8d5ff;border-radius:30px;padding:4px 9px;font-size:9px!important;font-weight:900;white-space:nowrap}
+.exam-card-completed{border-color:#9fc6fb!important;background:linear-gradient(160deg,#f3f8ff,#fff 70%)!important;box-shadow:0 8px 22px #2b70d512}
+.exam-card-completed .exam-card-icon{background:#e2efff;color:#2863c8}
+.admin-icon-upload{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:end}
+.admin-icon-upload label,.admin-form label{display:block;font-size:11px;font-weight:800;color:#52627d}
+.admin-icon-upload select,.admin-icon-upload input,.admin-form input[type=file],.admin-form select{display:block;width:100%;margin-top:7px;border:1px solid #dfe7f3;border-radius:10px;padding:10px;background:#fff;color:#344563}
+.admin-icon-upload>span{grid-column:1/-1;color:#75839a;font-size:10px}
+.admin-icon-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px;margin-top:18px}
+.admin-icon-grid>div{display:flex;flex-direction:column;align-items:center;gap:5px;background:#f7f9ff;border:1px solid #e4eaf5;border-radius:12px;padding:10px;text-align:center}
+.admin-icon-grid img,.admin-icon-grid .subject-icon-fallback{width:62px;height:62px;border-radius:12px;overflow:hidden}
+.admin-icon-grid b{font-size:10px;color:#304363}.admin-icon-grid small{font-size:9px;color:#74839a}
+.word-upload-label{display:block;margin:12px 0}
+.import-file-name{font-size:11px;color:#315fd2;font-weight:800}
+.import-question-row{border:1px solid #dfe7f3;border-radius:13px;padding:13px;margin:12px 0;background:#fbfcff}
+.import-question-row>b{display:block;color:#315fd2;margin-bottom:8px}
+.import-question-row textarea,.import-question-row input,.import-question-row select{width:100%;border:1px solid #dfe7f3;border-radius:9px;padding:9px;background:#fff;color:#344563;margin:5px 0}
+.import-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0}
+.import-options label{min-width:0}
+.import-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}
+@media(max-width:700px){.home-greeting{width:calc(100% - 28px);margin-top:14px}.student-progress-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.student-exam-columns{grid-template-columns:1fr}.admin-icon-upload{grid-template-columns:1fr}.import-options{grid-template-columns:1fr}.student-exam-status-row{gap:7px}.student-exam-status-row .btn{padding:8px 10px}}
