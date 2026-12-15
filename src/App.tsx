@@ -614,10 +614,10 @@ export default function App() {
           <div className="reference-hero-copy">
             <h1>تعلّم ممتع يناسبك</h1>
             <h2>من المرحلة الابتدائية إلى الثانوية</h2>
-            <p>دروس تفاعلية، تمارين، واختبارات مصممة لتنمية مهاراتك مع تجربة تعليمية سهلة وممتعة تناسب المنهج المصري.</p>
+            <p>دروس تفاعلية، تمارين، واختبارات مصممة لتنمية مهاراتك مع معلمين خبراء ومواد تعليمية مطابقة للمنهج المصري.</p>
             <div className="reference-hero-actions">
               <button className="btn btn-primary btn-large" onClick={()=>startAccount("student")}>ابدأ التعلم الآن <ArrowLeft size={18}/></button>
-              <button className="btn btn-outline btn-large" onClick={()=>document.getElementById("home-subjects")?.scrollIntoView({behavior:"smooth"})}><BookOpen size={18}/> استكشف المواد</button>
+              <button className="btn btn-outline btn-large" onClick={()=>document.getElementById("home-subjects")?.scrollIntoView({behavior:"smooth"})}><Play size={17} fill="currentColor"/> استكشف الدورات</button>
             </div>
             <div className="reference-proof">
               {totalQuestionCount!==null&&totalQuestionCount>0&&<span><b>{totalQuestionCount.toLocaleString("ar-EG")}</b> سؤال تدريبي</span>}
@@ -645,7 +645,7 @@ export default function App() {
             <p>اختار المادة وشوف الاختبارات المتاحة للصف والمسار المناسبين ليك.</p>
           </div>
           <div className="home-subject-grid">
-            {(showAllSubjects?[...new Set([...Object.values(gradeSubjects).flat(),"Math","Science"])]:selectedStage==="primary"?["اللغة العربية","Math","Science","اللغة الإنجليزية","الحساب","العلوم"]:selectedStage==="preparatory"?["اللغة العربية","Math","Science","اللغة الإنجليزية","الحساب","العلوم"]:["اللغة العربية","Math","Science","اللغة الإنجليزية","الكيمياء","الفيزياء"]).map((subject,i)=><button type="button" className="home-subject-card" key={subject} onClick={()=>chooseSubject(subject)}>
+            {(showAllSubjects?[...new Set([...Object.values(gradeSubjects).flat(),"Math","Science"])]:selectedStage==="primary"?["اللغة العربية","Math","Science","اللغة الإنجليزية","الحساب","العلوم"]:selectedStage==="preparatory"?["اللغة العربية","Math","Science","اللغة الإنجليزية","الدراسات","التاريخ"]:["اللغة العربية","Math","Science","اللغة الإنجليزية","الكيمياء","الفيزياء"]).map((subject,i)=><button type="button" className="home-subject-card" key={subject} onClick={()=>chooseSubject(subject)}>
               <span className={"home-subject-icon subject-tone-"+(i%5)}><SubjectIcon subject={subjectForIcon(subject)}/></span>
               <b>{subject}</b><small>{exams.filter(e=>e.is_published!==false&&e.subjects?.name===subject).length} اختبارات</small>
             </button>)}
