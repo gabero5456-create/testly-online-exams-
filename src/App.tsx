@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import mammoth from "mammoth";
+
 import { ArrowLeft, ArrowUpLeft, BookOpen, CheckCircle2, ChevronLeft, Clock3, GraduationCap, LayoutDashboard, LogIn, LogOut, Menu, Search, ShieldCheck, Sparkles, Target, Trophy, UserRound, X } from "lucide-react";
 import { isSupabaseConfigured, supabase, type Exam, type Question, type Subject } from "./lib/supabase";
 
@@ -473,6 +473,7 @@ export default function App() {
     if(file.size>10*1024*1024){setNotice("حجم ملف Word يجب ألا يتجاوز 10 ميجابايت.");return;}
     setImportBusy(true);setNotice("");
     try{
+      const {default:mammoth}=await import("mammoth");
       const extracted=await mammoth.extractRawText({arrayBuffer:await file.arrayBuffer()});
       const lines=extracted.value.split(/\r?\n/).map(line=>line.trim()).filter(Boolean);
       const parsed:ImportedQuestion[]=[];
