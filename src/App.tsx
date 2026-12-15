@@ -512,6 +512,7 @@ export default function App() {
     if(importedQuestions.some(q=>!q.body.trim()||q.options.some(o=>!o.trim())||!q.correct)){setNotice("راجع كل سؤال: أكمل نصه والاختيارات وحدد الإجابة الصحيحة قبل الحفظ.");return;}
     setBusy(true);
     let targetExamId=questionExam;
+    let draftExamId=importDraftExamId;
     if(importTargetMode==="new"){
       if(!importExamTitle.trim()||!importExamGrade||!importExamSubject||Number(importExamDuration)<5||Number(importExamDuration)>180){
         setBusy(false);setNotice("أكمل اسم الاختبار والصف والمادة والمدة (من 5 إلى 180 دقيقة).");return;
@@ -522,7 +523,7 @@ export default function App() {
         duration_minutes:Number(importExamDuration),is_published:false,created_by:user?.id
       }).select("id,title,description,grade,duration_minutes,total_points,subject_id,is_published,subjects(name)").single();
       if(createError||!created){setBusy(false);setNotice("تعذر إنشاء الاختبار: "+(createError?.message||"خطأ غير معروف"));return;}
-      targetExamId=created.id;setQuestionExam(created.id);setImportDraftExamId(created.id);setImportTargetMode("existing");
+      targetExamId=created.id;draftExamId=created.id;setQuestionExam(created.id);setImportDraftExamId(created.id);setImportTargetMode("existing");
       setExams(items=>[created as unknown as Exam,...items.filter(item=>item.id!==created.id)]);
     }
     if(!targetExamId){setBusy(false);setNotice("اختار الاختبار الذي ستضاف إليه الأسئلة.");return;}
@@ -533,7 +534,7 @@ export default function App() {
       if(error){setBusy(false);setNotice("تم حفظ "+i+" من "+importedQuestions.length+" سؤالًا. الاختبار محفوظ كمسودة، أصلح المشكلة واضغط الحفظ للمتابعة: "+error.message);return;}
       setImportSavedCount(i+1);
     }
-    if(importDraftExamId===targetExamId){
+    if(draftExamId===targetExamId){
       const {data:published,error:publishError}=await supabase.from("exams").update({is_published:true}).eq("id",targetExamId)
         .select("id,title,description,grade,duration_minutes,total_points,subject_id,is_published,subjects(name)").single();
       if(publishError||!published){setBusy(false);setNotice("تم حفظ الأسئلة كلها، لكن تعذر نشر الاختبار. سيظل مسودة ويمكنك إعادة المحاولة.");return;}
@@ -566,7 +567,7 @@ export default function App() {
   const subjectForIcon=(name:string)=>subjects.find(item=>item.name===name&&Boolean(item.icon_url?.startsWith("http")))||subjects.find(item=>item.name===name)||name;
   const attemptedExamIds=new Set(studentAttempts.map((attempt:any)=>attempt.exam_id));
   const completedExamIds=new Set(studentAttempts.filter((attempt:any)=>attempt.status==="submitted").map((attempt:any)=>attempt.exam_id));
-  const studentGradeExams=exams.filter(exam=>!selectedGrade||exam.grade===selectedGrade);
+  const studentGradeExams=exams.filter(exam=>exam.is_published!==false&&(!selectedGrade||exam.grade===selectedGrade));
   const unattemptedStudentExams=studentGradeExams.filter(exam=>!attemptedExamIds.has(exam.id));
   const completedStudentExams=studentGradeExams.filter(exam=>completedExamIds.has(exam.id));
   const currentQuestion=questions[questionIndex];
@@ -655,7 +656,7 @@ export default function App() {
             <span className="home-live-count"><BookOpen size={16}/> اختبارات متاحة</span>
           </div>
           <div className="home-exam-grid">
-            {exams.slice(0,5).map((exam,i)=><article className="home-exam-card" key={exam.id}>
+            {exams.filter(exam=>exam.is_published!==false).slice(0,5).map((exam,i)=><article className="home-exam-card" key={exam.id}>
               <div className={`home-exam-icon home-exam-tone-${i%3}`}><SubjectIcon subject={subjectForIcon(exam.subjects?.name||"مادة")}/></div>
               <span className="home-exam-subject">{exam.subjects?.name||"مادة دراسية"}</span>
               <h3>{exam.title}</h3><p>{exam.description}</p>
