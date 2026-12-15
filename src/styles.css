@@ -531,3 +531,16 @@ button:focus:not(:focus-visible){outline:none;box-shadow:none}
 }
 @media(max-width:390px){.quarks-hero-art{min-height:280px}.hero-floating-card{max-width:112px;padding:8px;font-size:9px}.home-subject-card b{font-size:11px}}
 @media(prefers-reduced-motion:reduce){.quarks-hero-illustration,.hero-floating-card,.hero-star{animation:none!important}.quarks-hero-art,.home-subject-card{transition:none!important}}
+
+/* Student route screens */
+.student-exam-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:24px}
+.student-exam-list .home-exam-card{height:100%;display:flex;flex-direction:column;align-items:flex-start}
+.student-exam-list .home-exam-action{margin-top:auto}
+.results-history{display:grid;gap:10px;margin-top:24px}
+.results-history .history-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:14px;padding:15px 17px;border:1px solid #dfe8f5;border-radius:15px;background:#fff}
+.results-history .history-row>div{min-width:0}
+.results-history .history-row b,.results-history .history-row small{display:block;overflow-wrap:anywhere}
+.results-history .history-row b{color:#24385f;font-size:13px}
+.results-history .history-row small{color:#75839a;font-size:10px;margin-top:5px}
+.results-history .history-row strong{color:#285bd0;font-size:14px;white-space:nowrap}
+@media(max-width:700px){.student-exam-list{grid-template-columns:1fr}.results-history .history-row{grid-template-columns:minmax(0,1fr) auto;gap:7px}.results-history .history-row .exam-complete-pill{grid-column:1/-1;justify-self:start}}
