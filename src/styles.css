@@ -501,3 +501,23 @@ body{background:var(--quorix-paper);color:var(--quorix-ink)}
 :focus-visible{outline:3px solid #e8b52f!important;outline-offset:3px;box-shadow:0 0 0 4px #fff3c4!important}
 @media(max-width:650px){.quorix-proof-strip{width:calc(100% - 28px);gap:14px;padding:15px 12px;justify-content:space-around;flex-wrap:wrap}.proof-stat{gap:8px}.proof-stat b{font-size:18px}.proof-stat small{font-size:10px}.proof-icon{width:35px;height:35px}.quorix-wisdom{width:calc(100% - 28px);padding:21px 16px}.home-stage-illustration{width:75px!important;height:75px!important;flex-basis:75px}.home-stage-head{gap:10px}}
 @media(prefers-reduced-motion:reduce){.btn-large.btn-primary:after,.visual-card,.visual-float,.visual-chip{animation:none!important}.home-subject-card,.home-stage-card{transition:none!important}}
+
+
+/* Quorix leaderboard, signup steps and result details */
+.quorix-leaderboard{padding:30px;border-radius:26px;border:1px solid #c7e9e5;background:linear-gradient(145deg,#f0fcfa,#fff9e7)}
+.leaderboard-list{display:grid;gap:12px;max-width:760px;margin:24px auto 0}
+.leaderboard-row{display:flex;align-items:center;gap:16px;padding:17px 20px;border-radius:18px;border:1px solid #cde9e6;background:#fff;box-shadow:0 7px 18px #0b77700a}
+.leader-rank{font-size:30px;flex:0 0 42px;text-align:center}
+.leader-person{display:grid;gap:3px;flex:1;min-width:0}.leader-person b{color:#09213f;font-size:15px}.leader-person small{color:#64818a;font-size:11px}
+.leaderboard-row>strong{color:#087f7e;font-size:15px;white-space:nowrap}
+.leaderboard-rank-1{border-color:#edcc68;background:linear-gradient(110deg,#fff9e5,#fff)}
+.leaderboard-rank-2{border-color:#cddde0}.leaderboard-rank-3{border-color:#e4c6a9}
+.leaderboard-empty{padding:24px;text-align:center;border-radius:16px;background:#ffffffa8;color:#55747c;font-weight:700}
+.wizard-progress-three{display:grid!important;grid-template-columns:repeat(3,1fr);gap:8px!important}
+.wizard-progress-three span{height:5px;border-radius:99px;background:#d9eeeb}
+.wizard-progress-three span.wizard-on{background:linear-gradient(90deg,#0b9992,#f4bd32)}
+.signup-summary{display:grid;gap:4px;padding:13px 15px;border-radius:14px;background:#e8f8f5;border:1px solid #c6eae5;color:#09213f}
+.signup-summary span{font-size:12px;color:#52717c}
+.result-subject{font-weight:800;color:#087f7e}
+.result-points{font-weight:900;color:#98700c;background:#fff5d8;border:1px solid #f1dfaa;border-radius:12px;padding:10px 14px}
+@media(max-width:650px){.quorix-leaderboard{padding:23px 15px}.leaderboard-row{gap:10px;padding:14px 12px}.leader-rank{font-size:26px;flex-basis:34px}.leaderboard-row>strong{font-size:12px}.leader-person b{font-size:13px}}
