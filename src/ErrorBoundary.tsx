@@ -8,13 +8,13 @@ export default class ErrorBoundary extends Component<Props,State> {
   state: State = { hasError: false };
   static getDerivedStateFromError(): State { return { hasError: true }; }
   componentDidCatch(error: Error, info: ErrorInfo) {
-    console.error("Testly UI error", error, info.componentStack);
+    console.error("Quarks UI error", error, info.componentStack);
     const client=supabase;
     if(client){
       void client.auth.getUser().then(({data})=>{
         if(data.user) return client.from("platform_error_logs").insert({user_id:data.user.id,message:error.message||"React rendering error",stack:(error.stack||"")+"\\n"+(info.componentStack||""),page:window.location.pathname});
         return null;
-      }).catch(reportError=>console.warn("Could not report Testly UI error",reportError));
+      }).catch(reportError=>console.warn("Could not report Quarks UI error",reportError));
     }
   }
   render() {
@@ -23,7 +23,7 @@ export default class ErrorBoundary extends Component<Props,State> {
         <section style={{maxWidth:480,textAlign:"center",background:"#fff",padding:32,borderRadius:20,boxShadow:"0 16px 50px #202b4814"}}>
           <h1 style={{color:"#252b50"}}>حصل خطأ غير متوقع</h1>
           <p style={{color:"#69738b",lineHeight:1.9}}>تم إيقاف الجزء المتأثر لحماية بياناتك. حدّث الصفحة وحاول مرة أخرى.</p>
-          <button onClick={()=>window.location.reload()} style={{border:0,borderRadius:10,padding:"12px 24px",background:"#5b55d9",color:"#fff",fontWeight:700,cursor:"pointer"}}>إعادة تحميل Testly</button>
+          <button onClick={()=>window.location.reload()} style={{border:0,borderRadius:10,padding:"12px 24px",background:"#5b55d9",color:"#fff",fontWeight:700,cursor:"pointer"}}>إعادة تحميل Quarks</button>
         </section>
       </main>;
     }
