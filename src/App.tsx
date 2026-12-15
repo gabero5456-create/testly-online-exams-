@@ -488,6 +488,7 @@ export default function App() {
           <div className="interactive-visual" aria-label="معاينة تفاعلية لاختبار">
             <div className="visual-orbit orbit-a"/><div className="visual-orbit orbit-b"/>
             <div className="visual-chip"><Sparkles size={18}/></div>
+            <img className="quorix-student-art" src="/quorix-student.svg" alt="طالب مبتسم يحمل جهازًا لوحيًا" />
             <div className="visual-card">
               <div className="visual-card-top"><span className="visual-icon"><BookOpen size={17}/></span><b>تحدّي Quorix</b><span className="visual-live">LIVE</span></div>
               <div className="visual-progress"><span/></div>
