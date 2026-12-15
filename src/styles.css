@@ -439,3 +439,5 @@ body{background:#f7f9ff;color:#18284b}
 .import-options label{min-width:0}
 .import-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}
 @media(max-width:700px){.home-greeting{width:calc(100% - 28px);margin-top:14px}.student-progress-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.student-exam-columns{grid-template-columns:1fr}.admin-icon-upload{grid-template-columns:1fr}.import-options{grid-template-columns:1fr}.student-exam-status-row{gap:7px}.student-exam-status-row .btn{padding:8px 10px}}
+
+.subject-icon-empty{display:block;width:100%;height:100%;background:transparent;}
