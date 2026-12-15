@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 
-import { ArrowLeft, ArrowUpLeft, Bell, BookOpen, CheckCircle2, ChevronLeft, GraduationCap, LayoutDashboard, LogIn, LogOut, Menu, Search, ShieldCheck, Sparkles, Target, Trophy, UserRound, X } from "lucide-react";
+import { ArrowLeft, ArrowUpLeft, Atom, Bell, BookOpen, Brain, Calculator, ChartColumnIncreasing, CheckCircle2, ChevronLeft, FlaskConical, Globe, GraduationCap, LayoutDashboard, LogIn, LogOut, Menu, Microscope, Play, School, Search, ShieldCheck, Sigma, Sparkles, Target, Trophy, UserRound, X } from "lucide-react";
 import { isSupabaseConfigured, supabase, type Exam, type Question, type Subject } from "./lib/supabase";
 
 type User = { id: string; email?: string };
@@ -131,12 +131,15 @@ const subjectIconMap:Record<string,number> = {
   "اللغة العربية":0,"اللغة الإنجليزية":1,"الحساب":2,"Math":3,"الماث":3,"الرياضيات":3,
   "العلوم":4,"Science":5,"الساينس":5,"الدراسات":6,"التاريخ":7,"العلوم المتكاملة":8,"الفلسفة والمنطق":9
 };
-function SubjectIcon({subject,className=""}:{subject:Subject|string;className?:string}) {
+
+const fallbackSubjectIcons:Record<string,any>={"الكيمياء":FlaskConical,"الفيزياء":Atom,"الأحياء":Microscope,"الجغرافيا":Globe,"علم النفس والاجتماع":Brain,"الرياضيات البحتة":Sigma,"الرياضيات التطبيقية":Calculator,"الإحصاء":ChartColumnIncreasing};function SubjectIcon({subject,className=""}:{subject:Subject|string;className?:string}) {
   const name=typeof subject==="string"?subject:subject.name;
   const customUrl=typeof subject==="string"?"":subject.icon_url||"";
   if(customUrl.startsWith("http"))return <img className={className+" subject-icon-image"} src={customUrl} alt="" loading="lazy"/>;
   const index=subjectIconMap[name];
   if(index!==undefined)return <span className={className+" subject-icon-sprite"} style={{backgroundPosition:`${(index%5)*25}% ${Math.floor(index/5)*100}%`}} aria-hidden="true"/>;
+  const FallbackIcon=fallbackSubjectIcons[name];
+  if(FallbackIcon)return <span className={className+" subject-icon-fallback"} aria-hidden="true"><FallbackIcon size={38} strokeWidth={1.8}/></span>;
   return <span className={className+" subject-icon-empty"} aria-hidden="true"/>;
 }
 type ImportedQuestion={body:string;options:string[];correct:string;explanation:string};
@@ -202,6 +205,7 @@ export default function App() {
   const [accountType,setAccountType]=useState<"student"|"teacher"|"admin">("student");
   const [previewAnswer,setPreviewAnswer]=useState(0);
   const [catalogGrade,setCatalogGrade]=useState("الصف الخامس الابتدائي");
+  const [showAllSubjects,setShowAllSubjects]=useState(false);
   const [teacherRequest,setTeacherRequest]=useState(null as any);
   const [teacherRequests,setTeacherRequests]=useState([] as any[]);
   const [onlineStudents,setOnlineStudents]=useState([] as any[]);
@@ -629,13 +633,8 @@ export default function App() {
           <div className="reference-section-title"><h2>اختر المرحلة الدراسية</h2><p>اختر مرحلتك واكتشف المواد المتاحة لك</p></div>
           <div className="reference-stage-tabs">
             {gradeGroups.map((group,index)=><button type="button" key={group.title} className={selectedStage===group.stageIcon?"reference-stage-tab active":"reference-stage-tab"} onClick={()=>{setSelectedStage(group.stageIcon);setCatalogGrade(group.grades[0]);}}>
-              <span className="reference-stage-symbol">{index===0?"♧":index===1?"▤":"♜"}</span>{group.title.replace("المرحلة ","")}
+              <span className="reference-stage-symbol">{index===0?<School size={23}/>:index===1?<BookOpen size={23}/>:<GraduationCap size={24}/>}</span>{index===0?"ابتدائي":index===1?"إعدادي":"ثانوي"}
             </button>)}
-          </div>
-          <div className="reference-grade-picker"><label htmlFor="reference-grade-select">الصف الدراسي</label>
-            <select id="reference-grade-select" value={catalogGrade} onChange={event=>setCatalogGrade(event.target.value)}>
-              {(gradeGroups.find(group=>group.stageIcon===selectedStage)||gradeGroups[0]).grades.map(grade=><option key={grade} value={grade}>{grade}</option>)}
-            </select>
           </div>
         </section>
 
@@ -646,10 +645,14 @@ export default function App() {
             <p>اختار المادة وشوف الاختبارات المتاحة للصف والمسار المناسبين ليك.</p>
           </div>
           <div className="home-subject-grid">
-            {[...new Set([...Object.values(gradeSubjects).flat(),"Math","Science"])].map((subject,i)=><button type="button" className="home-subject-card" key={subject} onClick={()=>chooseSubject(subject)}>
-              <span className={`home-subject-icon subject-tone-${i%5}`}><SubjectIcon subject={subjectForIcon(subject)}/></span>
+            {(showAllSubjects?[...new Set([...Object.values(gradeSubjects).flat(),"Math","Science"])]:selectedStage==="primary"?["اللغة العربية","Math","Science","اللغة الإنجليزية","الحساب","العلوم"]:selectedStage==="preparatory"?["اللغة العربية","Math","Science","اللغة الإنجليزية","الحساب","العلوم"]:["اللغة العربية","Math","Science","اللغة الإنجليزية","الكيمياء","الفيزياء"]).map((subject,i)=><button type="button" className="home-subject-card" key={subject} onClick={()=>chooseSubject(subject)}>
+              <span className={"home-subject-icon subject-tone-"+(i%5)}><SubjectIcon subject={subjectForIcon(subject)}/></span>
               <b>{subject}</b><small>{exams.filter(e=>e.is_published!==false&&e.subjects?.name===subject).length} اختبارات</small>
             </button>)}
+          </div>
+          <div className="reference-catalog-footer">
+            <p>💡 ننصحك بالبدء بالمرحلة الابتدائية إذا كنت في الصفوف من 1 إلى 6</p>
+            <button type="button" onClick={()=>setShowAllSubjects(value=>!value)}>{showAllSubjects?"عرض أقل":"عرض جميع المواد"} <ArrowLeft size={16}/></button>
           </div>
         </section>
 
