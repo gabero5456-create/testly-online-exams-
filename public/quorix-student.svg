@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 560" fill="none">
+<defs>
+ <linearGradient id="hood" x1="120" y1="210" x2="420" y2="500" gradientUnits="userSpaceOnUse"><stop stop-color="#214A78"/><stop offset="1" stop-color="#081E3C"/></linearGradient>
+ <linearGradient id="shirt" x1="160" y1="330" x2="390" y2="520" gradientUnits="userSpaceOnUse"><stop stop-color="#315D91"/><stop offset="1" stop-color="#102A50"/></linearGradient>
+ <linearGradient id="skin" x1="210" y1="90" x2="330" y2="290" gradientUnits="userSpaceOnUse"><stop stop-color="#F8C99D"/><stop offset="1" stop-color="#D98B61"/></linearGradient>
+ <linearGradient id="tablet" x1="130" y1="320" x2="360" y2="470" gradientUnits="userSpaceOnUse"><stop stop-color="#F6FBFF"/><stop offset="1" stop-color="#B8D7E8"/></linearGradient>
+ <filter id="shadow" x="30" y="30" width="500" height="520" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="13"/></filter>
+</defs>
+<ellipse cx="288" cy="500" rx="190" ry="25" fill="#0C5B6840" filter="url(#shadow)"/>
+<circle cx="92" cy="130" r="13" fill="#F5C13B"/><path d="M92 101v-17m0 92v-17m29-29h17m-92 0H29" stroke="#F5C13B" stroke-width="5" stroke-linecap="round"/>
+<path d="M420 80l8 17 18 8-18 8-8 17-8-17-18-8 18-8 8-17Z" fill="#F4C34C"/>
+<circle cx="462" cy="190" r="5" fill="#16A99D"/><circle cx="105" cy="270" r="7" fill="#16A99D"/>
+<circle cx="280" cy="248" r="205" fill="#F5C13B" opacity=".11"/>
+<!-- soft Egyptian learning motif in the distance -->
+<path d="M25 400 88 294 151 400Z" fill="#F2C34B" opacity=".34"/><path d="m88 294 0 106h63Z" fill="#D99D30" opacity=".34"/><path d="m394 390 54-91 54 91Z" fill="#E6B94B" opacity=".28"/><path d="m448 299 0 91h54Z" fill="#BD8A34" opacity=".25"/>
+<!-- backpack -->
+<path d="M345 215q105-30 135 68l24 167q7 48-38 55l-79 13-65-246Z" fill="#0A2B51"/>
+<path d="M371 244q70-10 87 58l27 144q5 28-23 34l-49 10-48-207Z" fill="#176B8C"/>
+<path d="M389 273q39 4 48 46" stroke="#50D1C2" stroke-width="10" stroke-linecap="round"/>
+<!-- body and hoodie -->
+<path d="M142 330q23-91 124-100 100-8 145 77l42 165q10 43-34 51l-255 0q-50-4-42-53Z" fill="url(#hood)"/>
+<path d="M200 333q12-69 72-77 60 8 76 77l24 190H170Z" fill="url(#shirt)"/>
+<path d="M236 267q37 44 72 0" stroke="#8EDDD8" stroke-width="7" stroke-linecap="round"/>
+<path d="M250 290v68m44-68v68" stroke="#F3C54C" stroke-width="5" stroke-linecap="round"/>
+<circle cx="250" cy="365" r="6" fill="#F3C54C"/><circle cx="294" cy="365" r="6" fill="#F3C54C"/>
+<!-- neck -->
+<path d="M226 235h91v71q-46 38-91 0Z" fill="url(#skin)"/>
+<!-- face -->
+<path d="M189 139q0-90 88-90 86 0 91 91l-10 75q-14 64-79 67-65-4-80-67Z" fill="url(#skin)"/>
+<path d="M181 160q-21-83 26-125 21-19 47-17 42-35 91 5 41 33 29 107-12-30-29-43-40 28-112 18-18 20-52 55Z" fill="#171B29"/>
+<path d="M193 104q8-46 50-58m-22 49q18-42 57-47m-5 44q26-45 63-28m-28 43q34-30 56-8" stroke="#252638" stroke-width="18" stroke-linecap="round"/>
+<path d="M216 169q17-13 34 0m47 0q17-13 34 0" stroke="#3B2A28" stroke-width="8" stroke-linecap="round"/>
+<ellipse cx="235" cy="185" rx="8" ry="12" fill="#17243A"/><ellipse cx="313" cy="185" rx="8" ry="12" fill="#17243A"/>
+<circle cx="238" cy="181" r="2.5" fill="white"/><circle cx="316" cy="181" r="2.5" fill="white"/>
+<path d="M267 205q9 7 18 0" stroke="#B86F52" stroke-width="5" stroke-linecap="round"/>
+<path d="M242 224q43 47 86 0-5 47-43 48-38-1-43-48Z" fill="#8C2D34"/>
+<path d="M253 225q32 20 64 0" stroke="white" stroke-width="12" stroke-linecap="round"/>
+<path d="M200 210q-19-6-20 15m187-15q20-6 21 15" stroke="#D27D5C" stroke-width="8" stroke-linecap="round"/>
+<!-- arms -->
+<path d="M169 345q-52 15-65 76-5 25 20 37l55-70Z" fill="#D98B61"/>
+<path d="M383 345q48 12 70 66 10 25-13 39l-64-60Z" fill="#D98B61"/>
+<!-- tablet -->
+<g transform="rotate(-7 274 407)">
+ <rect x="112" y="327" width="278" height="176" rx="24" fill="#0B2546" stroke="#0A1730" stroke-width="8"/>
+ <rect x="126" y="341" width="250" height="148" rx="14" fill="url(#tablet)"/>
+ <rect x="147" y="362" width="110" height="12" rx="6" fill="#159D9B"/>
+ <rect x="147" y="389" width="208" height="9" rx="4.5" fill="#A4C9D1"/>
+ <rect x="147" y="412" width="188" height="9" rx="4.5" fill="#A4C9D1"/>
+ <rect x="147" y="440" width="27" height="27" rx="7" fill="#F2C13B"/>
+ <path d="m154 452 6 6 12-15" stroke="#0C3451" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+ <rect x="186" y="446" width="160" height="9" rx="4.5" fill="#83B8C1"/>
+</g>
+<!-- hands holding tablet -->
+<path d="M120 435q-22-9-31 8-9 18 12 27l31 7 16-28Z" fill="url(#skin)"/>
+<path d="M380 433q22-10 32 8 9 18-13 27l-30 7-16-28Z" fill="url(#skin)"/>
+<path d="M107 463q-7 11 8 18m269-18q8 11-8 18" stroke="#C77C5D" stroke-width="6" stroke-linecap="round"/>
+</svg>
