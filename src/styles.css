@@ -521,3 +521,13 @@ body{background:var(--quorix-paper);color:var(--quorix-ink)}
 .result-subject{font-weight:800;color:#087f7e}
 .result-points{font-weight:900;color:#98700c;background:#fff5d8;border:1px solid #f1dfaa;border-radius:12px;padding:10px 14px}
 @media(max-width:650px){.quorix-leaderboard{padding:23px 15px}.leaderboard-row{gap:10px;padding:14px 12px}.leader-rank{font-size:26px;flex-basis:34px}.leaderboard-row>strong{font-size:12px}.leader-person b{font-size:13px}}
+
+
+/* Hero student illustration */
+.interactive-visual{min-height:500px;display:block}
+.quorix-student-art{position:absolute;z-index:1;right:0;top:0;width:min(390px,78%);height:auto;object-fit:contain;filter:drop-shadow(0 22px 24px #0b5b5830);animation:quorix-float 6s ease-in-out infinite}
+.interactive-visual .visual-card{position:absolute;z-index:2;left:0;bottom:22px;width:min(310px,67%);padding:19px;transform:rotate(-2deg)}
+.interactive-visual .visual-chip{z-index:4}
+.interactive-visual .visual-float{z-index:4}
+@media(max-width:900px){.interactive-visual{min-height:440px}.quorix-student-art{right:3%;width:min(360px,75%)}.interactive-visual .visual-card{left:2%;bottom:8px;width:min(290px,66%)}}
+@media(max-width:650px){.interactive-visual{min-height:390px;display:block}.quorix-student-art{width:min(310px,80%);right:4%;top:0}.interactive-visual .visual-card{left:0;bottom:0;width:min(265px,72%);padding:14px}.visual-orbit.orbit-a{width:330px;height:330px}.visual-orbit.orbit-b{width:270px;height:270px}}
