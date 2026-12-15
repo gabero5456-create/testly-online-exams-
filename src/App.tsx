@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { ArrowLeft, ArrowUpLeft, BookOpen, CheckCircle2, ChevronLeft, Clock3, GraduationCap, LayoutDashboard, LogIn, LogOut, Menu, Search, ShieldCheck, Sparkles, Target, Trophy, UserRound, X } from "lucide-react";
+import { ArrowLeft, ArrowUpLeft, BookOpen, CheckCircle2, ChevronLeft, GraduationCap, LayoutDashboard, LogIn, LogOut, Menu, Search, ShieldCheck, Sparkles, Target, Trophy, UserRound, X } from "lucide-react";
 import { isSupabaseConfigured, supabase, type Exam, type Question, type Subject } from "./lib/supabase";
 
 type User = { id: string; email?: string };
@@ -556,7 +556,7 @@ export default function App() {
               <div className={`home-exam-icon home-exam-tone-${i%3}`}><BookOpen size={22}/></div>
               <span className="home-exam-subject">{exam.subjects?.name||"مادة دراسية"}</span>
               <h3>{exam.title}</h3><p>{exam.description}</p>
-              <div className="home-exam-meta"><span><Clock3 size={14}/>بدون وقت</span><span>{exam.grade}</span></div>
+              <div className="home-exam-meta"><span><Sparkles size={14}/>بدون وقت</span><span>{exam.grade}</span></div>
               <button type="button" className="home-exam-action" onClick={()=>void startExam(exam)}>جرّب الاختبار <ArrowLeft size={16}/></button>
             </article>)}
           </div>
