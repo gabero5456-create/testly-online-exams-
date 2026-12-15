@@ -564,3 +564,127 @@ button:focus:not(:focus-visible){outline:none;box-shadow:none}
  .student-subject-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
  .student-subject-card{border-radius:14px}
 }
+
+
+/* Quarks visual rebuild — follows the owner's supplied reference image */
+:root{--quarks-ink:#123b46;--quarks-teal:#168b88;--quarks-aqua:#dff7f4;--quarks-yellow:#ffd34f;--quarks-muted:#64838a}
+body,.app-shell{background:#f4fbfa;color:var(--quarks-ink)}
+.topbar{height:82px;background:#fff;border-bottom:1px solid #e4f0ee;box-shadow:0 5px 20px #1d66620a}
+.nav-wrap{width:min(1200px,calc(100% - 40px));gap:22px}
+.brand{gap:10px;color:var(--quarks-ink)}
+.brand-mark{width:62px;height:62px;flex:0 0 62px;border:0;border-radius:16px;background:transparent;box-shadow:none}
+.brand-mark img{width:100%;height:100%;object-fit:contain}
+.brand>span:last-child.brand-wordmark{display:flex;flex-direction:column;align-items:flex-start;gap:0;padding:0!important;background:transparent!important;color:#123b46!important;box-shadow:none!important;border-radius:0;font-size:25px;line-height:1.1;letter-spacing:0;font-weight:950}
+.brand-wordmark small{display:block!important;margin-top:3px!important;font-size:9px!important;letter-spacing:2px!important;color:#4b9291!important;font-weight:800}
+.nav-links{gap:25px}
+.nav-links button{color:#4d7379}
+.nav-links button:hover,.nav-links .nav-active{color:#087d79}
+.btn-primary{background:linear-gradient(110deg,#ffd34f,#ffbf35);color:#183d43;box-shadow:0 7px 17px #e6b83a30}
+.btn-primary:hover{box-shadow:0 10px 24px #e6b83a4a}
+.minimal-home{min-height:auto;display:block;padding:28px 20px 14px;background:#f4fbfa;color:var(--quarks-ink)}
+.minimal-home:before,.minimal-home:after{display:none}
+.home-glow{filter:blur(90px);opacity:.2}
+.home-glow-a{background:#80dcd5;top:3%;right:5%}
+.home-glow-b{background:#ffe58b;bottom:2%;left:10%}
+.minimal-hero{width:min(1200px,100%);min-height:350px;grid-template-columns:1.04fr .96fr;gap:24px;padding:28px 42px;border:1px solid #c7ece8;border-radius:28px;background:linear-gradient(112deg,#e9fbf8 0%,#d7f5f2 54%,#bdebe9 100%);box-shadow:0 18px 42px #1b7d7910;overflow:hidden}
+.minimal-copy{padding:18px 0;text-align:right}
+.minimal-kicker{background:#fff;color:#218b87;border:1px solid #c7e9e5;padding:8px 13px;font-size:11px;letter-spacing:0;box-shadow:0 5px 15px #1b7d790c}
+.minimal-copy h1{font-size:clamp(42px,5vw,64px);line-height:1.28;letter-spacing:-1.3px;margin:17px 0 10px;color:#123b46}
+.minimal-copy h1 span{background:linear-gradient(90deg,#15918c,#087b78);background-clip:text;color:transparent}
+.minimal-description{max-width:510px;margin:0 0 23px;color:#4b7379;font-size:15px;line-height:1.95;font-weight:700}
+.minimal-actions{gap:11px}
+.minimal-actions .btn{min-height:50px;border-radius:13px;padding:12px 19px}
+.minimal-actions .btn-outline{background:#fff;color:#197e7b;border:1px solid #b7e0dc;backdrop-filter:none}
+.quarks-hero-art{width:min(100%,560px);min-height:310px;aspect-ratio:1.35/1;border-radius:25px;filter:none;overflow:visible}
+.quarks-hero-art:before{inset:2% 5% 3%;background:radial-gradient(circle at 50% 48%,#fff5b4 0%,#ffe48e 32%,#c9efeb 74%,transparent 100%);filter:blur(12px);opacity:.95}
+.quarks-hero-illustration{object-fit:contain;max-height:350px;filter:drop-shadow(0 16px 18px #3a7d7730)}
+.hero-floating-card{border-color:#d6eeea;color:#28575d;box-shadow:0 12px 28px #286e6818}
+.hero-floating-card b{color:#168b78}
+.hero-star{color:#f4b72f;text-shadow:0 0 18px #ffe58b}
+.home-greeting{display:none}
+.quarks-stats{width:min(1200px,100%);margin:14px auto 28px;gap:10px}
+.quarks-stat{min-width:170px;padding:10px 15px;border-color:#dcefeb;border-radius:14px;box-shadow:0 6px 18px #1b77710b}
+.quarks-stat strong{color:#158a83;font-size:23px}
+.quarks-stat>span{color:#4e7378}
+.home-section{width:min(1200px,calc(100% - 40px))}
+.home-section-heading h2{color:#153e47}
+.home-eyebrow{color:#138b86}
+.home-stage-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.home-stage-card{border:1px solid #dcefeb;border-radius:20px;box-shadow:0 10px 26px #1c6b650b;padding:18px;background:#fff}
+.home-stage-head{gap:14px;margin-bottom:16px}
+.home-stage-head>span{width:88px;height:88px;flex:0 0 88px;border-radius:17px;display:block;background-color:#e8f8f5}
+.stage-illustration{background-image:url("/stage-icons/stages.webp");background-repeat:no-repeat;background-size:300% 100%;background-position:0 0}
+.stage-illustration-primary{background-position:0% 0}
+.stage-illustration-preparatory{background-position:50% 0}
+.stage-illustration-secondary{background-position:100% 0}
+.home-stage-head h3{color:#153f48;font-size:16px}
+.home-stage-head small{color:#78969a}
+.home-grade-list{gap:7px}
+.home-grade-chip{background:#f7fcfb;border-color:#e1efec;color:#42676c;padding:9px 8px}
+.home-grade-chip.active,.home-grade-chip:hover{background:#e5f8f5;border-color:#1b9b93;color:#0b706d}
+.home-grade-chip span{background:#dff4f0;color:#16827c}
+.home-grade-chip.active span{background:#168b86;color:#fff}
+.home-selected-grade{background:linear-gradient(110deg,#e4f8f5,#c9efeb);border:1px solid #c4e9e4;color:#16434a}
+.home-selected-grade .home-eyebrow{color:#168b86}
+.home-selected-grade h3{color:#143f47}
+.home-selected-grade p{color:#567c80}
+.home-selected-subjects{gap:9px}
+.home-subject-pill{background:#fff;border-color:#cde9e5;color:#22636a}
+.home-subject-pill:hover{background:#f4fffd}
+.home-catalog-section{margin-top:58px}
+.home-subject-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.home-subject-card{min-height:190px;padding:12px 14px 15px;align-items:stretch;gap:8px;border-color:#dcefeb;border-radius:17px;box-shadow:0 8px 20px #1b777108;text-align:center}
+.home-subject-card:hover{border-color:#9bd8d1;box-shadow:0 15px 30px #1b777118}
+.home-subject-icon{width:100%;height:126px;flex:0 0 126px;border-radius:13px;background:transparent;padding:0;overflow:hidden}
+.home-subject-card .subject-icon-image,.home-subject-card .subject-icon-sprite{width:100%;height:100%;display:block;object-fit:cover;border-radius:13px}
+.home-subject-card b{font-size:14px;color:#17454d;text-align:center}
+.home-subject-card small{font-size:11px;color:#6c8d90;text-align:center}
+.home-exams-section{background:#eaf8f5;border-color:#d4ece7}
+.home-exam-card{border-color:#dcefeb}
+.home-exam-card h3{color:#17454d}
+.home-exam-action{background:#e4f7f3;color:#147d78}
+@media(max-width:900px){
+ .minimal-hero{grid-template-columns:1fr 1fr;padding:24px;gap:12px}
+ .minimal-copy h1{font-size:clamp(36px,5.5vw,52px)}
+ .minimal-description{font-size:13px}
+ .home-stage-grid{grid-template-columns:1fr}
+ .home-subject-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:600px){
+ .topbar{height:70px}
+ .nav-wrap{width:calc(100% - 24px);gap:10px}
+ .brand-mark{width:50px;height:50px;flex-basis:50px}
+ .brand>span:last-child.brand-wordmark{font-size:21px}
+ .minimal-home{padding:16px 12px 8px}
+ .minimal-hero{grid-template-columns:1fr;padding:20px 16px 12px;gap:4px;border-radius:22px}
+ .minimal-copy{padding:8px 2px 0}
+ .minimal-kicker{font-size:10px}
+ .minimal-copy h1{font-size:39px;margin:12px 0 6px}
+ .minimal-description{font-size:12px;line-height:1.8;margin-bottom:14px}
+ .minimal-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+ .minimal-actions .btn{min-height:46px;padding:10px 8px;font-size:11px}
+ .quarks-hero-art{min-height:230px;width:100%;max-width:400px;margin:0 auto}
+ .quarks-hero-illustration{max-height:245px}
+ .hero-floating-card{padding:8px 10px;font-size:9px}
+ .hero-floating-card b{font-size:9px}
+ .hero-card-exam{top:12%;left:0;max-width:120px}
+ .hero-card-points{right:0;bottom:10%;max-width:115px}
+ .quarks-stats{margin:10px auto 22px;gap:7px}
+ .quarks-stat{min-width:140px;padding:8px 10px}
+ .quarks-stat strong{font-size:19px}
+ .home-section{width:calc(100% - 24px)}
+ .home-stage-head>span{width:76px;height:76px;flex-basis:76px}
+ .home-stage-card{padding:15px}
+ .home-grade-chip{font-size:10px}
+ .home-selected-grade{grid-template-columns:1fr;padding:16px;gap:12px}
+ .home-subject-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .home-subject-card{min-height:160px;padding:9px}
+ .home-subject-icon{height:105px;flex-basis:105px}
+ .home-subject-card b{font-size:12px}
+ .home-subject-card small{font-size:10px}
+ .home-exams-section{padding:18px 13px}
+}
+@media(prefers-reduced-motion:reduce){
+ .home-glow,.quarks-hero-illustration,.hero-floating-card,.hero-star{animation:none!important}
+ .home-stage-card,.home-subject-card,.btn{transition:none!important}
+}

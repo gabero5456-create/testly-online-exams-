@@ -36,9 +36,9 @@ const correct: Record<string,string> = {m1:"b",m2:"c",m3:"b",m4:"c",s1:"b",s2:"c
 
 
 const gradeGroups = [
-  {title:"المرحلة الابتدائية",icon:"🎒",grades:["الصف الأول الابتدائي","الصف الثاني الابتدائي","الصف الثالث الابتدائي","الصف الرابع الابتدائي","الصف الخامس الابتدائي","الصف السادس الابتدائي"]},
-  {title:"المرحلة الإعدادية",icon:"📘",grades:["الصف الأول الإعدادي","الصف الثاني الإعدادي","الصف الثالث الإعدادي"]},
-  {title:"المرحلة الثانوية",icon:"🎓",grades:["الصف الأول الثانوي","الصف الثاني الثانوي","الصف الثالث الثانوي"]}
+  {title:"المرحلة الابتدائية",stageIcon:"primary",grades:["الصف الأول الابتدائي","الصف الثاني الابتدائي","الصف الثالث الابتدائي","الصف الرابع الابتدائي","الصف الخامس الابتدائي","الصف السادس الابتدائي"]},
+  {title:"المرحلة الإعدادية",stageIcon:"preparatory",grades:["الصف الأول الإعدادي","الصف الثاني الإعدادي","الصف الثالث الإعدادي"]},
+  {title:"المرحلة الثانوية",stageIcon:"secondary",grades:["الصف الأول الثانوي","الصف الثاني الثانوي","الصف الثالث الثانوي"]}
 ];
 const gradeSubjects:Record<string,string[]> = {
   "الصف الأول الابتدائي":["اللغة العربية","اللغة الإنجليزية","الحساب"],
@@ -583,7 +583,7 @@ export default function App() {
   const nav=(v:View)=>{setView(v);setMobileMenu(false);setNotice("");};
   return <div className="app-shell">
     <header className="topbar"><div className="nav-wrap">
-      <button className="brand" onClick={()=>nav("home")} aria-label="Quarks الرئيسية"><span className="brand-mark"><img src="/quarks-icon.svg" alt="" /></span><span>QUARKS</span></button>
+      <button className="brand" onClick={()=>nav("home")} aria-label="Quarks الرئيسية"><span className="brand-mark"><img src="/quarks-logo.webp" alt="" /></span><span className="brand-wordmark">كوركس<small>QUARKS</small></span></button>
       <nav className={"nav-links"+(mobileMenu?" open":"")} aria-label="التنقل">
         {view==="home"&&<><button onClick={()=>{setMobileMenu(false);document.getElementById("home-grades")?.scrollIntoView({behavior:"smooth"});}}>المراحل الدراسية</button><button onClick={()=>{setMobileMenu(false);document.getElementById("home-subjects")?.scrollIntoView({behavior:"smooth"});}}>المواد</button><button onClick={()=>{setMobileMenu(false);document.getElementById("home-exams")?.scrollIntoView({behavior:"smooth"});}}>الاختبارات</button><button onClick={()=>{setMobileMenu(false);document.getElementById("home-how")?.scrollIntoView({behavior:"smooth"});}}>كيف تعمل المنصة؟</button></>}
       </nav>
@@ -598,8 +598,9 @@ export default function App() {
         <div className="home-glow home-glow-a"/><div className="home-glow home-glow-b"/>
         <section className="minimal-hero">
           <div className="minimal-copy">
-            <span className="minimal-kicker"><Sparkles size={16}/> QUARKS</span>
-            <h1>كل سؤال<br/><span>يفتح لك طريق.</span></h1>
+            <span className="minimal-kicker"><Sparkles size={16}/> منصتك التعليمية من مصر</span>
+            <h1>تعلّم ممتع<br/><span>يناسبك</span></h1>
+            <p className="minimal-description">من المرحلة الابتدائية إلى الثانوية — اختار صفك واكتشف موادك واختباراتك في مكان واحد.</p>
             <div className="minimal-actions">
               <button className="btn btn-primary btn-large" onClick={()=>startAccount("student")}>تسجيل دخول كطالب <ArrowLeft size={18}/></button>
               <button className="btn btn-outline btn-large" onClick={()=>startAccount("teacher")}>تسجيل دخول كمعلم <GraduationCap size={18}/></button>
@@ -623,7 +624,7 @@ export default function App() {
           </div>
           <div className="home-stage-grid">
             {gradeGroups.map((group,index)=><article className={`home-stage-card home-stage-${index}`} key={group.title}>
-              <div className="home-stage-head"><span>{group.icon}</span><div><h3>{group.title}</h3><small>{group.grades.length} صفوف دراسية</small></div></div>
+              <div className="home-stage-head"><span className={`stage-illustration stage-illustration-${group.stageIcon}`} role="img" aria-label={group.title}/><div><h3>{group.title}</h3><small>{group.grades.length} صفوف دراسية</small></div></div>
               <div className="home-grade-list">
                 {group.grades.map((grade,i)=><button type="button" className={catalogGrade===grade?"home-grade-chip active":"home-grade-chip"} key={grade} onClick={()=>{setCatalogGrade(grade);void chooseGrade(grade);}}><span>{["١","٢","٣","٤","٥","٦"][i]||i+1}</span>{grade.replace("الصف ","")}</button>)}
               </div>
@@ -644,7 +645,7 @@ export default function App() {
             <p>استكشف المواد الأساسية والعلمية والأدبية، ثم اختار صفك لمعرفة المواد المقررة عليك.</p>
           </div>
           <div className="home-subject-grid">
-            {[...new Set(Object.values(gradeSubjects).flat())].map((subject,i)=><button type="button" className="home-subject-card" key={subject} onClick={()=>chooseSubject(subject)}>
+            {[...new Set([...Object.values(gradeSubjects).flat(),"Math","Science"])].map((subject,i)=><button type="button" className="home-subject-card" key={subject} onClick={()=>chooseSubject(subject)}>
               <span className={`home-subject-icon subject-tone-${i%5}`}><SubjectIcon subject={subjectForIcon(subject)}/></span>
               <b>{subject}</b><small>{exams.filter(e=>e.is_published!==false&&e.subjects?.name===subject).length} اختبارات</small>
             </button>)}
