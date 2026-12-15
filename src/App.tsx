@@ -399,7 +399,7 @@ export default function App() {
   const chooseSubject=(subject:string)=>{
     setSelectedSubject(subject);
     if(!user){setAccountType("student");setAuthMode("signin");setAuthOpen(true);setNotice("سجّل دخولك كطالب علشان تشوف اختبارات "+subject+".");return;}
-    nav("dashboard");
+    nav("exams");
   };
   const startAccount=(type:"student"|"teacher")=>{
     setAccountType(type);setAuthMode("signin");setAuthStep(1);setAuthOpen(true);setNotice(type==="teacher"?"أنشئ حساب معلم، وسيصل طلبك للإدارة للمراجعة.":"أنشئ حساب طالب وابدأ رحلتك التعليمية.");
