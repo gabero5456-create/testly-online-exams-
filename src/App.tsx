@@ -321,7 +321,7 @@ export default function App() {
       const row=Array.isArray(data)?data[0]:data;
       if(!row){submittingRef.current=false;setNotice("لم تصل نتيجة الاختبار. حاول تحديث الصفحة.");return;}
       setResult({score:Number(row.score),max:Number(row.max_score),correct:Number(row.correct_count),count:Number(row.question_count)});
-      if(user){const {data:history}=await client.from("exam_attempts").select("id,exam_id,status,score,max_score,started_at,submitted_at").eq("student_id",user.id).order("created_at",{ascending:false}).limit(20);if(history)setStudentAttempts(history);}
+      if(user){const {data:history}=await client.from("exam_attempts").select("id,exam_id,status,score,max_score,started_at,submitted_at").eq("student_id",user.id).order("created_at",{ascending:false});if(history)setStudentAttempts(history);}
     } else {
       const got=questions.filter(q=>answers[q.id]===correct[q.id]).length;
       setResult({score:got,max:questions.length,correct:got,count:questions.length});
