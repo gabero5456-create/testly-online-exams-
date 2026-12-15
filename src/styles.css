@@ -542,3 +542,13 @@ body{background:var(--quorix-paper);color:var(--quorix-ink)}
 .student-subject-card em{font-size:10px;font-style:normal;font-weight:800;color:#0a8e87;margin-top:3px}
 .student-subject-card:hover .subject-progress span{filter:brightness(1.08)}
 @media(prefers-reduced-motion:reduce){.quorix-student-art,.subject-progress span{transition:none!important}}
+
+
+/* Student results center */
+.results-weekly-points{display:flex;align-items:center;gap:12px;width:max-content;max-width:100%;margin:24px 0;padding:15px 20px;border:1px solid #efd98d;border-radius:16px;background:#fff7dd;color:#8a650d}
+.results-weekly-points div{display:grid;gap:3px}.results-weekly-points b{font-size:18px}.results-weekly-points small{font-size:11px;color:#856f3b}
+.results-subject-group{margin:22px 0;padding:20px;border:1px solid #cde9e6;border-radius:20px;background:#fff;box-shadow:0 8px 22px #0b77700a}
+.results-subject-group h2{margin:0 0 14px;color:#087f7e;font-size:19px}
+.results-attempt-row{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:13px 0;border-top:1px solid #e4f1ef}
+.results-attempt-row>div{display:grid;gap:4px}.results-attempt-row b{color:#09213f}.results-attempt-row small{color:#66818a;font-size:11px}.results-attempt-row strong{color:#087f7e;white-space:nowrap}
+.results-library-page .btn{margin-top:12px}
