@@ -10,6 +10,7 @@
 <circle cx="92" cy="130" r="13" fill="#F5C13B"/><path d="M92 101v-17m0 92v-17m29-29h17m-92 0H29" stroke="#F5C13B" stroke-width="5" stroke-linecap="round"/>
 <path d="M420 80l8 17 18 8-18 8-8 17-8-17-18-8 18-8 8-17Z" fill="#F4C34C"/>
 <circle cx="462" cy="190" r="5" fill="#16A99D"/><circle cx="105" cy="270" r="7" fill="#16A99D"/>
+<circle cx="280" cy="248" r="205" fill="#F5C13B" opacity=".11"/>
 <!-- soft Egyptian learning motif in the distance -->
 <path d="M25 400 88 294 151 400Z" fill="#F2C34B" opacity=".34"/><path d="m88 294 0 106h63Z" fill="#D99D30" opacity=".34"/><path d="m394 390 54-91 54 91Z" fill="#E6B94B" opacity=".28"/><path d="m448 299 0 91h54Z" fill="#BD8A34" opacity=".25"/>
 <!-- backpack -->
