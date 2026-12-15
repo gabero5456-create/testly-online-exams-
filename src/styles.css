@@ -399,13 +399,13 @@ body{background:#f7f9ff;color:#18284b}
 }
 
 /* Subject artwork, student progress and admin import tools */
-.subject-icon-image{width:100%;height:100%;object-fit:contain;display:block;border-radius:inherit}
+.subject-icon-image{width:100%;height:100%;object-fit:contain;display:block;border-radius:inherit}.subject-icon-sprite{width:100%;height:100%;display:block;background-image:url("/subject-icons/subjects.webp");background-repeat:no-repeat;background-size:500% 200%;border-radius:inherit}
 .subject-icon-fallback{display:grid;place-items:center;width:100%;height:100%;font-size:22px}
-.home-subject-pill .subject-icon-image{width:28px;height:28px;object-fit:contain;border-radius:7px;flex:0 0 28px}
-.home-subject-card .subject-icon-image{width:100%;height:100%;object-fit:contain;border-radius:10px}
+.home-subject-pill .subject-icon-image,.home-subject-pill .subject-icon-sprite{width:28px;height:28px;object-fit:contain;border-radius:7px;flex:0 0 28px}
+.home-subject-card .subject-icon-image,.home-subject-card .subject-icon-sprite{width:100%;height:100%;object-fit:contain;border-radius:10px}
 .home-subject-icon{overflow:hidden;padding:3px}
-.student-subject-card>img,.student-subject-card>.subject-icon-fallback{width:54px;height:54px;object-fit:contain;border-radius:13px;overflow:hidden}
-.home-exam-icon .subject-icon-image,.exam-card-icon .subject-icon-image{width:100%;height:100%;object-fit:contain;border-radius:inherit;padding:2px}
+.student-subject-card>img,.student-subject-card>.subject-icon-fallback,.student-subject-card>.subject-icon-sprite{width:54px;height:54px;object-fit:contain;border-radius:13px;overflow:hidden}
+.home-exam-icon .subject-icon-image,.home-exam-icon .subject-icon-sprite,.exam-card-icon .subject-icon-image,.exam-card-icon .subject-icon-sprite{width:100%;height:100%;object-fit:contain;border-radius:inherit;padding:2px}
 .home-greeting{width:min(1160px,calc(100% - 48px));margin:22px auto 0;padding:14px 18px;display:flex;align-items:center;gap:13px;background:#fff;border:1px solid #dfe8f7;border-radius:17px;box-shadow:0 8px 22px #24477c09}
 .home-greeting-mark{width:45px;height:45px;flex:0 0 45px;border-radius:13px;overflow:hidden;background:#14234a}
 .home-greeting-mark img{width:100%;height:100%;object-fit:cover}
@@ -414,7 +414,7 @@ body{background:#f7f9ff;color:#18284b}
 .student-exam-columns{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin:25px 0}
 .student-exam-column{min-width:0;background:#f8faff;border:1px solid #e1e9f6;border-radius:16px;padding:17px}
 .student-exam-status-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid #e7edf7;min-width:0}
-.student-exam-status-row>.subject-icon-image,.student-exam-status-row>.subject-icon-fallback{width:40px;height:40px;flex:0 0 40px;border-radius:10px;overflow:hidden;background:#fff;padding:2px}
+.student-exam-status-row>.subject-icon-image,.student-exam-status-row>.subject-icon-fallback,.student-exam-status-row>.subject-icon-sprite{width:40px;height:40px;flex:0 0 40px;border-radius:10px;overflow:hidden;background-color:#fff;padding:2px}
 .student-exam-status-row>div{flex:1;min-width:0}
 .student-exam-status-row b,.student-exam-status-row small{display:block;overflow-wrap:anywhere}
 .student-exam-status-row b{font-size:11px;color:#273b61}.student-exam-status-row small{font-size:9px;color:#6b7b96;margin-top:3px}
@@ -428,7 +428,7 @@ body{background:#f7f9ff;color:#18284b}
 .admin-icon-upload>span{grid-column:1/-1;color:#75839a;font-size:10px}
 .admin-icon-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px;margin-top:18px}
 .admin-icon-grid>div{display:flex;flex-direction:column;align-items:center;gap:5px;background:#f7f9ff;border:1px solid #e4eaf5;border-radius:12px;padding:10px;text-align:center}
-.admin-icon-grid img,.admin-icon-grid .subject-icon-fallback{width:62px;height:62px;border-radius:12px;overflow:hidden}
+.admin-icon-grid img,.admin-icon-grid .subject-icon-fallback,.admin-icon-grid .subject-icon-sprite{width:62px;height:62px;border-radius:12px;overflow:hidden}
 .admin-icon-grid b{font-size:10px;color:#304363}.admin-icon-grid small{font-size:9px;color:#74839a}
 .word-upload-label{display:block;margin:12px 0}
 .import-file-name{font-size:11px;color:#315fd2;font-weight:800}
