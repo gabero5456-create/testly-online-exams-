@@ -531,3 +531,14 @@ body{background:var(--quorix-paper);color:var(--quorix-ink)}
 .interactive-visual .visual-float{z-index:4}
 @media(max-width:900px){.interactive-visual{min-height:440px}.quorix-student-art{right:3%;width:min(360px,75%)}.interactive-visual .visual-card{left:2%;bottom:8px;width:min(290px,66%)}}
 @media(max-width:650px){.interactive-visual{min-height:390px;display:block}.quorix-student-art{width:min(310px,80%);right:4%;top:0}.interactive-visual .visual-card{left:0;bottom:0;width:min(265px,72%);padding:14px}.visual-orbit.orbit-a{width:330px;height:330px}.visual-orbit.orbit-b{width:270px;height:270px}}
+
+
+/* Subtle pointer parallax and learning progress */
+.quorix-student-art{transform:translate(var(--parallax-x,0px),var(--parallax-y,0px));transition:transform .18s ease-out}
+.visual-orbit{translate:calc(var(--parallax-x,0px)*.25) calc(var(--parallax-y,0px)*.25)}
+.student-subject-card{position:relative;overflow:hidden}
+.subject-progress{height:5px;width:100%;margin-top:9px;border-radius:20px;background:#e3f2ef;overflow:hidden}
+.subject-progress span{display:block;height:100%;border-radius:20px;background:linear-gradient(90deg,#0b9992,#f4bd32);transition:width .6s ease}
+.student-subject-card em{font-size:10px;font-style:normal;font-weight:800;color:#0a8e87;margin-top:3px}
+.student-subject-card:hover .subject-progress span{filter:brightness(1.08)}
+@media(prefers-reduced-motion:reduce){.quorix-student-art,.subject-progress span{transition:none!important}}
