@@ -127,28 +127,17 @@ const wisdomStartAt=Date.parse("2026-12-14T00:00:00+02:00");
 const wisdomDay=Math.max(0,Math.floor((Date.now()-wisdomStartAt)/86400000));
 const wisdomToday=dailyWisdom[Math.min(wisdomDay,dailyWisdom.length-1)];
 
-const subjectIconMap:Record<string,string> = {
-  "اللغة العربية":"/subject-icons/arabic.webp",
-  "اللغة الإنجليزية":"/subject-icons/english.webp",
-  "الحساب":"/subject-icons/account.webp",
-  "Math":"/subject-icons/math.webp",
-  "الماث":"/subject-icons/math.webp",
-  "الرياضيات":"/subject-icons/math.webp",
-  "العلوم":"/subject-icons/science.webp",
-  "Science":"/subject-icons/science-en.webp",
-  "الساينس":"/subject-icons/science-en.webp",
-  "الدراسات":"/subject-icons/social-studies.webp",
-  "التاريخ":"/subject-icons/history.webp",
-  "العلوم المتكاملة":"/subject-icons/integrated-science.webp",
-  "الفلسفة والمنطق":"/subject-icons/philosophy.webp"
+const subjectIconMap:Record<string,number> = {
+  "اللغة العربية":0,"اللغة الإنجليزية":1,"الحساب":2,"Math":3,"الماث":3,"الرياضيات":3,
+  "العلوم":4,"Science":5,"الساينس":5,"الدراسات":6,"التاريخ":7,"العلوم المتكاملة":8,"الفلسفة والمنطق":9
 };
-function subjectIcon(subject:Subject|string):string {
-  if(typeof subject==="string") return subjectIconMap[subject]||"";
-  return subject.icon_url||subjectIconMap[subject.name]||"";
-}
 function SubjectIcon({subject,className=""}:{subject:Subject|string;className?:string}) {
-  const src=subjectIcon(subject);
-  return src?<img className={className+" subject-icon-image"} src={src} alt="" loading="lazy"/>:<span className={className+" subject-icon-fallback"} aria-hidden="true">📚</span>;
+  const name=typeof subject==="string"?subject:subject.name;
+  const customUrl=typeof subject==="string"?"":subject.icon_url||"";
+  if(customUrl.startsWith("http"))return <img className={className+" subject-icon-image"} src={customUrl} alt="" loading="lazy"/>;
+  const index=subjectIconMap[name];
+  if(index!==undefined)return <span className={className+" subject-icon-sprite"} style={{backgroundPosition:`${(index%5)*25}% ${Math.floor(index/5)*100}%`}} aria-hidden="true"/>;
+  return <span className={className+" subject-icon-fallback"} aria-hidden="true">📚</span>;
 }
 type ImportedQuestion={body:string;options:string[];correct:string;explanation:string};
 
