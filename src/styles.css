@@ -441,3 +441,11 @@ body{background:#f7f9ff;color:#18284b}
 @media(max-width:700px){.home-greeting{width:calc(100% - 28px);margin-top:14px}.student-progress-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.student-exam-columns{grid-template-columns:1fr}.admin-icon-upload{grid-template-columns:1fr}.import-options{grid-template-columns:1fr}.student-exam-status-row{gap:7px}.student-exam-status-row .btn{padding:8px 10px}}
 
 .subject-icon-empty{display:block;width:100%;height:100%;background:transparent;}
+
+.import-target-switch{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.import-target-switch button{border:1px solid #dce5f2;background:#f7f9fd;color:#53627d;border-radius:10px;padding:9px 13px;font-size:11px;font-weight:800;cursor:pointer}
+.import-target-switch button.active{background:#e8f1ff;border-color:#a9c8fa;color:#235fc4}
+.import-new-exam-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+.import-new-exam-fields label{display:block;font-size:11px;font-weight:800;color:#52627d}
+.import-new-exam-fields input,.import-new-exam-fields select{display:block;width:100%;margin-top:7px;border:1px solid #dfe7f3;border-radius:10px;padding:10px;background:#fff;color:#344563}
+@media(max-width:700px){.import-new-exam-fields{grid-template-columns:1fr}.import-target-switch button{flex:1}}
