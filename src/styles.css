@@ -544,3 +544,23 @@ button:focus:not(:focus-visible){outline:none;box-shadow:none}
 .results-history .history-row small{color:#75839a;font-size:10px;margin-top:5px}
 .results-history .history-row strong{color:#285bd0;font-size:14px;white-space:nowrap}
 @media(max-width:700px){.student-exam-list{grid-template-columns:1fr}.results-history .history-row{grid-template-columns:minmax(0,1fr) auto;gap:7px}.results-history .history-row .exam-complete-pill{grid-column:1/-1;justify-self:start}}
+
+
+/* Quarks subject tiles: make the supplied subject artwork the main square visual. */
+.home-subject-grid{grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:16px}
+.home-subject-card{min-height:0;padding:0 0 14px;align-items:stretch;gap:0;overflow:hidden;text-align:center}
+.home-subject-icon{width:100%;height:auto;aspect-ratio:1/1;border-radius:16px 16px 0 0;padding:0;overflow:hidden}
+.home-subject-card .subject-icon-image,.home-subject-card .subject-icon-sprite{width:100%;height:100%;object-fit:cover;border-radius:inherit}
+.home-subject-card b{align-self:center;padding:11px 12px 0;text-align:center}
+.home-subject-card small{align-self:center;padding:4px 12px 0;text-align:center}
+.student-subject-grid{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+.student-subject-card{padding:0 0 13px;align-items:stretch;gap:0;overflow:hidden;text-align:center}
+.student-subject-card>img,.student-subject-card>.subject-icon-fallback,.student-subject-card>.subject-icon-sprite{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:14px 14px 0 0;overflow:hidden}
+.student-subject-card b{align-self:center;padding:10px 10px 0;text-align:center}
+.student-subject-card small{align-self:center;padding:4px 10px 0;text-align:center}
+@media(max-width:650px){
+ .home-subject-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .home-subject-card{border-radius:15px}
+ .student-subject-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+ .student-subject-card{border-radius:14px}
+}
