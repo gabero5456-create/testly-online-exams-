@@ -595,7 +595,7 @@ export default function App() {
         <button className="btn btn-primary btn-small reference-start" onClick={()=>startAccount("student")}>ابدأ الآن <Sparkles size={15}/></button>
         <button className="icon-btn reference-icon-btn" title="البحث عن الاختبارات والمواد" onClick={()=>{nav("home");window.setTimeout(()=>document.getElementById("home-subjects")?.scrollIntoView({behavior:"smooth"}),30);}}><Search size={20}/></button>
         <button className="icon-btn reference-icon-btn" title="الإشعارات" onClick={()=>setNotice("لا توجد إشعارات جديدة حاليًا.")}><Bell size={19}/></button>
-        <button className="reference-avatar" title={user?"لوحة الطالب":"تسجيل الدخول"} onClick={()=>user?nav("dashboard"):startAccount("student")}><UserRound size={17}/></button>
+        <button className="reference-avatar" title={user?"لوحة الطالب":"تسجيل الدخول"} onClick={()=>user?nav("dashboard"):startAccount("student")}><img src="/quarks-avatar.webp" alt=""/></button>
         {user&&<button className="icon-btn reference-icon-btn" title="تسجيل الخروج" onClick={logout}><LogOut size={18}/></button>}
       </div>
       <button className="mobile-toggle" type="button" aria-label={mobileMenu?"إغلاق القائمة":"فتح القائمة"} aria-expanded={mobileMenu} onClick={()=>setMobileMenu(v=>!v)}><Menu size={19}/></button>
@@ -624,7 +624,7 @@ export default function App() {
         </section>
 
         <div className="home-greeting"><span className="home-greeting-mark"><img src="/quarks-icon.svg" alt="Quarks"/></span><div><b>مرحباً {user?(profileName||"بك"):"بك"} 👋</b><p>{user?"سعيدون بعودتك إلى Quarks. واصل رحلتك التعليمية.":"أهلاً بك في Quarks، منصتك للاختبارات والتعلّم."}</p></div></div>
-        <section className="quarks-stats" aria-label="إحصائيات المنصة"><div className="quarks-stat"><span>إجمالي الأسئلة</span><strong><CountUp value={totalQuestionCount}/></strong><small>سؤال تدريبي</small></div>{studentCount>100&&<div className="quarks-stat student-count-stat"><span><i className="online-indicator"/> مجتمع المتعلمين</span><strong><CountUp value={studentCount}/></strong><small>طالب نشط في المنصة</small></div>}</section>
+        
         <section className="reference-stage-section" id="home-grades">
           <div className="reference-section-title"><h2>اختر المرحلة الدراسية</h2><p>اختر مرحلتك واكتشف المواد المتاحة لك</p></div>
           <div className="reference-stage-tabs">
