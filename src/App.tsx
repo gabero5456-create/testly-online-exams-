@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 
-import { ArrowLeft, ArrowUpLeft, BookOpen, CheckCircle2, ChevronLeft, GraduationCap, LayoutDashboard, LogIn, LogOut, Menu, Search, ShieldCheck, Sparkles, Target, Trophy, UserRound, X } from "lucide-react";
+import { ArrowLeft, ArrowUpLeft, Bell, BookOpen, CheckCircle2, ChevronLeft, GraduationCap, LayoutDashboard, LogIn, LogOut, Menu, Search, ShieldCheck, Sparkles, Target, Trophy, UserRound, X } from "lucide-react";
 import { isSupabaseConfigured, supabase, type Exam, type Question, type Subject } from "./lib/supabase";
 
 type User = { id: string; email?: string };
@@ -194,14 +194,14 @@ export default function App() {
   const [correctOption,setCorrectOption]=useState("a");
   const [questionExplanation,setQuestionExplanation]=useState("");
   const [selectedGrade,setSelectedGrade]=useState("");
-  const [selectedStage,setSelectedStage]=useState("");
+  const [selectedStage,setSelectedStage]=useState("primary");
   const [selectedTrack,setSelectedTrack]=useState("");
   const [selectedLanguageTrack,setSelectedLanguageTrack]=useState("");
   const [authStep,setAuthStep]=useState(1);
   const [selectedSubject,setSelectedSubject]=useState("");
   const [accountType,setAccountType]=useState<"student"|"teacher"|"admin">("student");
   const [previewAnswer,setPreviewAnswer]=useState(0);
-  const [catalogGrade,setCatalogGrade]=useState("الصف الأول الثانوي");
+  const [catalogGrade,setCatalogGrade]=useState("الصف الخامس الابتدائي");
   const [teacherRequest,setTeacherRequest]=useState(null as any);
   const [teacherRequests,setTeacherRequests]=useState([] as any[]);
   const [onlineStudents,setOnlineStudents]=useState([] as any[]);
@@ -583,12 +583,22 @@ export default function App() {
   const nav=(v:View)=>{setView(v);setMobileMenu(false);setNotice("");};
   return <div className="app-shell">
     <header className="topbar"><div className="nav-wrap">
-      <button className="brand" onClick={()=>nav("home")} aria-label="Quarks الرئيسية"><span className="brand-mark"><img src="/quarks-logo.webp" alt="" /></span><span className="brand-wordmark">كوركس<small>QUARKS</small></span></button>
-      <nav className={"nav-links"+(mobileMenu?" open":"")} aria-label="التنقل">
-        {view==="home"&&<><button onClick={()=>{setMobileMenu(false);document.getElementById("home-grades")?.scrollIntoView({behavior:"smooth"});}}>المراحل الدراسية</button><button onClick={()=>{setMobileMenu(false);document.getElementById("home-subjects")?.scrollIntoView({behavior:"smooth"});}}>المواد</button><button onClick={()=>{setMobileMenu(false);document.getElementById("home-exams")?.scrollIntoView({behavior:"smooth"});}}>الاختبارات</button><button onClick={()=>{setMobileMenu(false);document.getElementById("home-how")?.scrollIntoView({behavior:"smooth"});}}>كيف تعمل المنصة؟</button></>}
+      <button className="brand reference-brand" onClick={()=>nav("home")} aria-label="كواركس - الصفحة الرئيسية"><img className="reference-wordmark" src="/quarks-wordmark.webp" alt="كواركس"/></button>
+      <nav className={"nav-links reference-nav"+(mobileMenu?" open":"")} aria-label="التنقل">
+        <button className="nav-active" onClick={()=>{nav("home");window.scrollTo({top:0,behavior:"smooth"});}}>الرئيسية</button>
+        <button onClick={()=>{nav("home");window.setTimeout(()=>document.getElementById("home-how")?.scrollIntoView({behavior:"smooth"}),30);}}>الدورات</button>
+        <button onClick={()=>{nav("home");window.setTimeout(()=>document.getElementById("home-exams")?.scrollIntoView({behavior:"smooth"}),30);}}>الاختبارات</button>
+        <button onClick={()=>{nav("home");window.setTimeout(()=>document.getElementById("home-grades")?.scrollIntoView({behavior:"smooth"}),30);}}>المسارات</button>
+        <button onClick={()=>{setNotice("أهلاً بك في كواركس. اختار صفك أو سجّل الدخول للبدء.");setMobileMenu(false);}}>المساعدة</button>
       </nav>
+      <div className="nav-actions reference-actions">
+        <button className="btn btn-primary btn-small reference-start" onClick={()=>startAccount("student")}>ابدأ الآن <Sparkles size={15}/></button>
+        <button className="icon-btn reference-icon-btn" title="البحث عن الاختبارات والمواد" onClick={()=>{nav("home");window.setTimeout(()=>document.getElementById("home-subjects")?.scrollIntoView({behavior:"smooth"}),30);}}><Search size={20}/></button>
+        <button className="icon-btn reference-icon-btn" title="الإشعارات" onClick={()=>setNotice("لا توجد إشعارات جديدة حاليًا.")}><Bell size={19}/></button>
+        <button className="reference-avatar" title={user?"لوحة الطالب":"تسجيل الدخول"} onClick={()=>user?nav("dashboard"):startAccount("student")}><UserRound size={17}/></button>
+        {user&&<button className="icon-btn reference-icon-btn" title="تسجيل الخروج" onClick={logout}><LogOut size={18}/></button>}
+      </div>
       <button className="mobile-toggle" type="button" aria-label={mobileMenu?"إغلاق القائمة":"فتح القائمة"} aria-expanded={mobileMenu} onClick={()=>setMobileMenu(v=>!v)}><Menu size={19}/></button>
-      <div className="nav-actions">{user?<><button className="user-chip" onClick={()=>nav("dashboard")}><span className="avatar"><UserRound size={15}/></span><span>أهلاً، {profileName||"بك"}</span></button><button className="icon-btn" title="تسجيل الخروج" onClick={logout}><LogOut size={18}/></button></>:<button className="btn btn-primary btn-small" onClick={()=>startAccount("student")}>دخول الطلاب</button>}</div>
     </div></header>
     {notice&&<div className="notice" role="status">{notice}<button onClick={()=>setNotice("")}><X size={15}/></button></div>}
     {activeExam?<main className="exam-stage"><div className="exam-top"><button className="text-btn" onClick={()=>{if(confirm("هل تريد الخروج من الاختبار؟ قد تفقد إجاباتك.")){setActiveExam(null);setResult(null);}}}><X size={18}/> خروج</button><div><b>{activeExam.title}</b><span>السؤال {questionIndex+1} من {questions.length}</span></div></div><div className="exam-progress"><span style={{width:((questionIndex+1)/questions.length*100)+"%"}}/></div><div className="exam-card"><div className="question-kicker">السؤال {String(questionIndex+1).padStart(2,"0")} <span>•</span> {currentQuestion?.points} درجة</div><h2>{currentQuestion?.body}</h2><div className="options-list">{currentQuestion?.options.map((o,i)=><button key={o.id} className={"option "+(answers[currentQuestion.id]===o.id?"option-selected":"")} onClick={()=>{setAnswers(a=>({...a,[currentQuestion.id]:o.id}));const attemptId=sessionStorage.getItem("quarks_attempt");const client=supabase;if(client&&attemptId&&attemptId!=="demo"){answerSaveQueue.current=answerSaveQueue.current.catch(()=>null).then(async()=>{const saved=await client.from("attempt_answers").upsert({attempt_id:attemptId,question_id:currentQuestion.id,selected_option_id:o.id},{onConflict:"attempt_id,question_id"});if(saved.error)failedAnswerIds.current.add(currentQuestion.id);else failedAnswerIds.current.delete(currentQuestion.id);return saved;});}}}><span className="option-letter">{["أ","ب","ج","د"][i]||i+1}</span>{o.text}{answers[currentQuestion.id]===o.id&&<CheckCircle2 className="option-check" size={19}/>}</button>)}</div><div className="question-nav"><button className="btn btn-ghost" disabled={questionIndex===0} onClick={()=>setQuestionIndex(v=>v-1)}>السابق</button><span>{Object.keys(answers).length} / {questions.length} تمت الإجابة</span>{questionIndex<questions.length-1?<button className="btn btn-primary" onClick={()=>setQuestionIndex(v=>v+1)}>التالي <ChevronLeft size={17}/></button>:<button className="btn btn-success" onClick={()=>{if(confirm("تأكيد تسليم الاختبار؟"))void submitExam();}}>تسليم الاختبار <CheckCircle2 size={17}/></button>}</div></div><div className="question-dots">{questions.map((q,i)=><button key={q.id} className={(i===questionIndex?"dot-current ":"")+(answers[q.id]?"dot-answered":"")} onClick={()=>setQuestionIndex(i)}>{i+1}</button>)}</div></main>
@@ -596,53 +606,44 @@ export default function App() {
     :<main>
       {view==="home"&&<main className="minimal-home">
         <div className="home-glow home-glow-a"/><div className="home-glow home-glow-b"/>
-        <section className="minimal-hero">
-          <div className="minimal-copy">
-            <span className="minimal-kicker"><Sparkles size={16}/> منصتك التعليمية من مصر</span>
-            <h1>تعلّم ممتع<br/><span>يناسبك</span></h1>
-            <p className="minimal-description">من المرحلة الابتدائية إلى الثانوية — اختار صفك واكتشف موادك واختباراتك في مكان واحد.</p>
-            <div className="minimal-actions">
-              <button className="btn btn-primary btn-large" onClick={()=>startAccount("student")}>تسجيل دخول كطالب <ArrowLeft size={18}/></button>
-              <button className="btn btn-outline btn-large" onClick={()=>startAccount("teacher")}>تسجيل دخول كمعلم <GraduationCap size={18}/></button>
+        <section className="reference-hero">
+          <div className="reference-hero-copy">
+            <h1>تعلّم ممتع يناسبك</h1>
+            <h2>من المرحلة الابتدائية إلى الثانوية</h2>
+            <p>دروس تفاعلية، تمارين، واختبارات مصممة لتنمية مهاراتك مع تجربة تعليمية سهلة وممتعة تناسب المنهج المصري.</p>
+            <div className="reference-hero-actions">
+              <button className="btn btn-primary btn-large" onClick={()=>startAccount("student")}>ابدأ التعلم الآن <ArrowLeft size={18}/></button>
+              <button className="btn btn-outline btn-large" onClick={()=>document.getElementById("home-subjects")?.scrollIntoView({behavior:"smooth"})}><BookOpen size={18}/> استكشف المواد</button>
+            </div>
+            <div className="reference-proof">
+              {totalQuestionCount!==null&&totalQuestionCount>0&&<span><b>{totalQuestionCount.toLocaleString("ar-EG")}</b> سؤال تدريبي</span>}
+              <span><b>بدون</b> مؤقت زمني</span><span><b>٣</b> مراحل دراسية</span>
             </div>
           </div>
-          <div className="quarks-hero-art" aria-label="طالب سعيد يتعلم أمام أهرامات مصر" onMouseMove={e=>{const r=e.currentTarget.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5;const y=(e.clientY-r.top)/r.height-.5;e.currentTarget.style.setProperty("--px",String(x*12)+"px");e.currentTarget.style.setProperty("--py",String(y*9)+"px");}} onMouseLeave={e=>{e.currentTarget.style.setProperty("--px","0px");e.currentTarget.style.setProperty("--py","0px");}}>
-            <img className="quarks-hero-illustration" src="/quarks-hero.svg" alt="طالب مبتسم يحمل حقيبته وأمامه أهرامات مصر وكتب تعليمية"/>
-            <span className="hero-floating-card hero-card-exam"><BookOpen size={17}/> اختبارات ممتعة <b>ابدأ التحدي</b></span>
-            <span className="hero-floating-card hero-card-points"><Trophy size={17}/> نقاطك بتزيد <b>+25 نقطة</b></span>
-            <span className="hero-star hero-star-one">✦</span><span className="hero-star hero-star-two">✧</span><span className="hero-star hero-star-three">✦</span>
-          </div>
+          <div className="reference-hero-visual"><img src="/quarks-hero-reference.webp" alt="طالب مصري مبتسم يحمل جهازًا لوحيًا وسط رموز تعليمية"/></div>
         </section>
 
         <div className="home-greeting"><span className="home-greeting-mark"><img src="/quarks-icon.svg" alt="Quarks"/></span><div><b>مرحباً {user?(profileName||"بك"):"بك"} 👋</b><p>{user?"سعيدون بعودتك إلى Quarks. واصل رحلتك التعليمية.":"أهلاً بك في Quarks، منصتك للاختبارات والتعلّم."}</p></div></div>
         <section className="quarks-stats" aria-label="إحصائيات المنصة"><div className="quarks-stat"><span>إجمالي الأسئلة</span><strong><CountUp value={totalQuestionCount}/></strong><small>سؤال تدريبي</small></div>{studentCount>100&&<div className="quarks-stat student-count-stat"><span><i className="online-indicator"/> مجتمع المتعلمين</span><strong><CountUp value={studentCount}/></strong><small>طالب نشط في المنصة</small></div>}</section>
-        <section className="home-section home-grades-section" id="home-grades">
-          <div className="home-section-heading">
-            <span className="home-eyebrow">اختار مرحلتك</span>
-            <h2>رحلتك الدراسية تبدأ من هنا</h2>
-            <p>كل صف له مواده ومساره المناسب. اختار صفك واستكشف المواد قبل تسجيل الدخول.</p>
+        <section className="reference-stage-section" id="home-grades">
+          <div className="reference-section-title"><h2>اختر المرحلة الدراسية</h2><p>اختر مرحلتك واكتشف المواد المتاحة لك</p></div>
+          <div className="reference-stage-tabs">
+            {gradeGroups.map((group,index)=><button type="button" key={group.title} className={selectedStage===group.stageIcon?"reference-stage-tab active":"reference-stage-tab"} onClick={()=>{setSelectedStage(group.stageIcon);setCatalogGrade(group.grades[0]);}}>
+              <span className="reference-stage-symbol">{index===0?"♧":index===1?"▤":"♜"}</span>{group.title.replace("المرحلة ","")}
+            </button>)}
           </div>
-          <div className="home-stage-grid">
-            {gradeGroups.map((group,index)=><article className={`home-stage-card home-stage-${index}`} key={group.title}>
-              <div className="home-stage-head"><span className={`stage-illustration stage-illustration-${group.stageIcon}`} role="img" aria-label={group.title}/><div><h3>{group.title}</h3><small>{group.grades.length} صفوف دراسية</small></div></div>
-              <div className="home-grade-list">
-                {group.grades.map((grade,i)=><button type="button" className={catalogGrade===grade?"home-grade-chip active":"home-grade-chip"} key={grade} onClick={()=>{setCatalogGrade(grade);void chooseGrade(grade);}}><span>{["١","٢","٣","٤","٥","٦"][i]||i+1}</span>{grade.replace("الصف ","")}</button>)}
-              </div>
-            </article>)}
-          </div>
-          <div className="home-selected-grade">
-            <div><span className="home-eyebrow">الصف المختار</span><h3>{catalogGrade}</h3><p>المواد الدراسية المتاحة لهذا الصف</p></div>
-            <div className="home-selected-subjects">
-              {(gradeSubjects[catalogGrade]||[]).map((subject,i)=><button type="button" key={subject} onClick={()=>chooseSubject(subject)} className="home-subject-pill"><SubjectIcon subject={subjectForIcon(subject)}/>{subject}<ArrowLeft size={14}/></button>)}
-            </div>
+          <div className="reference-grade-picker"><label htmlFor="reference-grade-select">الصف الدراسي</label>
+            <select id="reference-grade-select" value={catalogGrade} onChange={event=>setCatalogGrade(event.target.value)}>
+              {(gradeGroups.find(group=>group.stageIcon===selectedStage)||gradeGroups[0]).grades.map(grade=><option key={grade} value={grade}>{grade}</option>)}
+            </select>
           </div>
         </section>
 
         <section className="home-section home-catalog-section" id="home-subjects">
           <div className="home-section-heading">
             <span className="home-eyebrow">مكتبة المواد</span>
-            <h2>كل المواد في مكان واحد</h2>
-            <p>استكشف المواد الأساسية والعلمية والأدبية، ثم اختار صفك لمعرفة المواد المقررة عليك.</p>
+            <h2>المواد الدراسية</h2>
+            <p>اختار المادة وشوف الاختبارات المتاحة للصف والمسار المناسبين ليك.</p>
           </div>
           <div className="home-subject-grid">
             {[...new Set([...Object.values(gradeSubjects).flat(),"Math","Science"])].map((subject,i)=><button type="button" className="home-subject-card" key={subject} onClick={()=>chooseSubject(subject)}>
