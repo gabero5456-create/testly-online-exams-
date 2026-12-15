@@ -552,3 +552,11 @@ body{background:var(--quorix-paper);color:var(--quorix-ink)}
 .results-attempt-row{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:13px 0;border-top:1px solid #e4f1ef}
 .results-attempt-row>div{display:grid;gap:4px}.results-attempt-row b{color:#09213f}.results-attempt-row small{color:#66818a;font-size:11px}.results-attempt-row strong{color:#087f7e;white-space:nowrap}
 .results-library-page .btn{margin-top:12px}
+
+
+.result-card{position:relative;overflow:hidden}
+.result-confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.result-confetti span{position:absolute;top:-18px;left:calc((var(--i,0))*7%);width:8px;height:13px;border-radius:2px;background:#f4bd32;animation:quorix-confetti 2.8s ease-in infinite;transform:rotate(22deg)}
+.result-confetti span:nth-child(1){left:5%;background:#0b9b93;animation-delay:.1s}.result-confetti span:nth-child(2){left:13%;background:#f4bd32;animation-delay:.7s}.result-confetti span:nth-child(3){left:21%;background:#9a68c9;animation-delay:.3s}.result-confetti span:nth-child(4){left:29%;background:#f4bd32;animation-delay:1.1s}.result-confetti span:nth-child(5){left:37%;background:#0b9b93;animation-delay:.5s}.result-confetti span:nth-child(6){left:45%;background:#ef8d76;animation-delay:1.4s}.result-confetti span:nth-child(7){left:53%;background:#f4bd32;animation-delay:.2s}.result-confetti span:nth-child(8){left:61%;background:#9a68c9;animation-delay:.9s}.result-confetti span:nth-child(9){left:69%;background:#0b9b93;animation-delay:.4s}.result-confetti span:nth-child(10){left:77%;background:#f4bd32;animation-delay:1.3s}.result-confetti span:nth-child(11){left:85%;background:#ef8d76;animation-delay:.6s}.result-confetti span:nth-child(12){left:93%;background:#0b9b93;animation-delay:1.6s}.result-confetti span:nth-child(13){left:17%;background:#ef8d76;animation-delay:1.8s}.result-confetti span:nth-child(14){left:73%;background:#9a68c9;animation-delay:2s}
+@keyframes quorix-confetti{0%{translate:0 -10px;rotate:0deg;opacity:0}10%{opacity:1}100%{translate:18px 430px;rotate:260deg;opacity:0}}
+@media(prefers-reduced-motion:reduce){.result-confetti span{animation:none!important;display:none}}
