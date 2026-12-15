@@ -485,16 +485,16 @@ export default function App() {
     setImportBusy(true);setNotice("");
     try{
       const extracted=await mammoth.extractRawText({arrayBuffer:await file.arrayBuffer()});
-      const lines=extracted.value.split(/\\r?\\n/).map(line=>line.trim()).filter(Boolean);
+      const lines=extracted.value.split(/\r?\n/).map(line=>line.trim()).filter(Boolean);
       const parsed:ImportedQuestion[]=[];
       let current:ImportedQuestion|null=null;
       const flush=()=>{if(current&&current.body.trim()){current.options=current.options.slice(0,4);while(current.options.length<4)current.options.push("");parsed.push(current);}current=null;};
       const letter=(value:string)=>{const v=value.trim().toUpperCase();if(["أ","ا","A"].includes(v))return "a";if(["ب","B"].includes(v))return "b";if(["ج","C"].includes(v))return "c";if(["د","D"].includes(v))return "d";return "";};
       for(const line of lines){
-        const q=line.match(/^(?:س(?:ؤال)?\\s*)?([0-9٠-٩]{1,3})\\s*[.)\\-ـ:：]\\s*(.+)$/);
-        const option=line.match(/^([أابجددA-Da-d])\\s*[)\\].\\-:：]\\s*(.+)$/i);
-        const answer=line.match(/(?:الإجابة\\s*(?:الصحيحة)?|الاجابة\\s*(?:الصحيحة)?|Answer)\\s*[:：\\-]\\s*([أابجددA-Da-d])/i);
-        const explanation=line.match(/(?:شرح الإجابة|التفسير|Explanation)\\s*[:：\\-]\\s*(.+)/i);
+        const q=line.match(/^(?:س(?:ؤال)?\s*)?([0-9٠-٩]{1,3})\s*[.)\-ـ:：]\s*(.+)$/);
+        const option=line.match(/^([أابجددA-Da-d])\s*[)\].\-:：]\s*(.+)$/i);
+        const answer=line.match(/(?:الإجابة\s*(?:الصحيحة)?|الاجابة\s*(?:الصحيحة)?|Answer)\s*[:：\-]\s*([أابجددA-Da-d])/i);
+        const explanation=line.match(/(?:شرح الإجابة|التفسير|Explanation)\s*[:：\-]\s*(.+)/i);
         if(q){flush();current={body:q[2].trim(),options:[],correct:"",explanation:""};continue;}
         if(!current)continue;
         if(option){current.options.push(option[2].trim());continue;}
