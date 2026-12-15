@@ -575,9 +575,10 @@ export default function App() {
   return <div className="app-shell">
     <header className="topbar"><div className="nav-wrap">
       <button className="brand" onClick={()=>nav("home")} aria-label="Testly الرئيسية"><span className="brand-mark"><img src="/testly-icon.svg" alt="" /></span><span>TESTLY</span></button>
-      <nav className="nav-links" aria-label="التنقل">
-        {view==="home"&&<><button onClick={()=>document.getElementById("home-grades")?.scrollIntoView({behavior:"smooth"})}>المراحل الدراسية</button><button onClick={()=>document.getElementById("home-subjects")?.scrollIntoView({behavior:"smooth"})}>المواد</button><button onClick={()=>document.getElementById("home-exams")?.scrollIntoView({behavior:"smooth"})}>الاختبارات</button><button onClick={()=>document.getElementById("home-how")?.scrollIntoView({behavior:"smooth"})}>كيف تعمل المنصة؟</button></>}
+      <nav className={"nav-links"+(mobileMenu?" open":"")} aria-label="التنقل">
+        {view==="home"&&<><button onClick={()=>{setMobileMenu(false);document.getElementById("home-grades")?.scrollIntoView({behavior:"smooth"});}}>المراحل الدراسية</button><button onClick={()=>{setMobileMenu(false);document.getElementById("home-subjects")?.scrollIntoView({behavior:"smooth"});}}>المواد</button><button onClick={()=>{setMobileMenu(false);document.getElementById("home-exams")?.scrollIntoView({behavior:"smooth"});}}>الاختبارات</button><button onClick={()=>{setMobileMenu(false);document.getElementById("home-how")?.scrollIntoView({behavior:"smooth"});}}>كيف تعمل المنصة؟</button></>}
       </nav>
+      <button className="mobile-toggle" type="button" aria-label={mobileMenu?"إغلاق القائمة":"فتح القائمة"} aria-expanded={mobileMenu} onClick={()=>setMobileMenu(v=>!v)}><Menu size={19}/></button>
       <div className="nav-actions">{user?<><button className="user-chip" onClick={()=>nav("dashboard")}><span className="avatar"><UserRound size={15}/></span><span>أهلاً، {profileName||"بك"}</span></button><button className="icon-btn" title="تسجيل الخروج" onClick={logout}><LogOut size={18}/></button></>:<button className="btn btn-primary btn-small" onClick={()=>startAccount("student")}>دخول الطلاب</button>}</div>
     </div></header>
     {notice&&<div className="notice" role="status">{notice}<button onClick={()=>setNotice("")}><X size={15}/></button></div>}
